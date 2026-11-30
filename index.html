@@ -995,7 +995,7 @@ function main(D) { // D = ข้อมูลสาธารณะ (ฝังจ�
   var P = D.projects;
   var groups = (D.svcGroups || []).filter(function (g) { return D.services.some(function (s) { return s.group === g.key; }); });
   var TILES = [
-    ['services', '🧭', 'บริการ พช.', D.services.length + ' เรื่อง', '#2563EB'],
+    ['services', '🧭', 'บริการ พช.', groups.length + ' หมวด', '#2563EB'],
     J.length ? ['jpt', '📊', 'ข้อมูล จปฐ.', 'กราฟ · แผนที่', '#0891B2'] : null,
     ['projects', '🔍', 'เคลียร์โครงการ', 'งบประมาณ', '#7C3AED'],
     K.length ? ['knn', '🌾', 'เที่ยวโคก หนอง นา', K.length + ' อำเภอ', '#16A34A'] : null,

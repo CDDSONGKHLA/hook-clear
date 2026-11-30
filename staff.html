@@ -363,6 +363,61 @@
   .py-l i, .py-r i { display: block; height: 14px; border-radius: 3px; min-width: 2px; }
   .py-lbl { text-align: center; color: var(--muted); white-space: nowrap; }
   .lg.m { color: #3b82f6; } .lg.f { color: #ec4899; }
+
+  /* ---------- หน้าแรกแบบปุ่มใหญ่ (มือถือเป็นหลัก) ---------- */
+  .hello { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 10px; }
+  .hello b { font: 600 22px Kanit, Sarabun, sans-serif; color: var(--text); }
+  .hello span { font-size: 14px; color: var(--muted); }
+  .qgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 6px; }
+  @media (min-width: 640px) { .qgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .qgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .qbtn { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; min-height: 116px; padding: 14px 14px 12px;
+    border-radius: 18px; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c, var(--brand)); box-shadow: var(--shadow);
+    text-align: left; font: inherit; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .08s, box-shadow .15s; }
+  .qbtn:active { transform: scale(.97); }
+  .qbtn:hover { box-shadow: var(--shadow-lg); }
+  .qbtn:focus-visible { outline: 3px solid var(--c, var(--brand)); outline-offset: 2px; }
+  .qbtn .qe { font-size: 34px; line-height: 1.1; }
+  .qbtn b { font: 600 19px/1.25 Kanit, Sarabun, sans-serif; }
+  .qbtn small { font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .qbtn.alert { background: color-mix(in srgb, #DC2626 8%, var(--card)); border-color: color-mix(in srgb, #DC2626 35%, var(--line)); border-top-color: #DC2626; }
+  .qbtn.alert small { color: #B91C1C; font-weight: 700; }
+  button.back { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 18px; margin: 0 0 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--brand); font: 600 16px Sarabun, sans-serif; cursor: pointer; box-shadow: var(--shadow); }
+  #o-sub .group-title { font-size: 20px; }
+
+  /* รายการข้อมูลแบบการ์ด (มือถือ) */
+  .rcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .rc-head { font: 600 17px Kanit, Sarabun, sans-serif; color: var(--text); margin-bottom: 6px; }
+  .rcard .kv { font-size: 15px; padding: 6px 0; }
+  .rc-note { font-size: 14px; margin-top: 6px; white-space: pre-line; }
+  .rc-at { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .rc-act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .rc-act button { min-height: 48px; font-size: 16px; border-radius: 12px; }
+
+  /* มือถือ: ตัวอักษรใหญ่ขึ้น ช่องกรอก/ปุ่มสูงอย่างน้อย 48px แถบล่างกดง่าย */
+  @media (max-width: 700px) {
+    .hk-app { font-size: 16px; }
+    .hk-app select, .hk-app input:not([type=checkbox]):not([type=radio]):not([type=file]), .hk-app textarea { min-height: 48px; font-size: 16px; }
+    .hk-app button.primary, .hk-app button.ghost, .hk-app button.danger { min-height: 46px; font-size: 16px; }
+    .hk-app nav.bottom { padding-bottom: env(safe-area-inset-bottom); }
+    .hk-app nav.bottom button { padding: 10px 2px 12px; min-height: 64px; }
+    .hk-app nav.bottom button b { font-size: 25px; }
+    .hk-app nav.bottom button span { font-size: 13px; }
+    .hk-app nav.bottom button.add b { width: 48px; height: 48px; margin-top: -10px; font-size: 26px; }
+    .hk-app main { padding-bottom: 120px; }
+    .notice { font-size: 14px; }
+    .hint { font-size: 14px; }
+    .mod-grid { grid-template-columns: 1fr; }
+    .svc-title { font-size: 17px; }
+    .toolbar { flex-wrap: wrap; gap: 8px; }
+    .toolbar > span:last-child { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; width: 100%; }
+    .msg { font-size: 16px; }
+    #ask-examples .chip { min-height: 44px; font-size: 15px; }
+    .seg button { min-height: 46px; font-size: 15px; }
+    .hk-app .jpt-kpis b { font-size: 20px; overflow-wrap: anywhere; }
+    .hk-app header.top .me { display: none; } /* ชื่อแสดงใน "สวัสดี …" แล้ว */
+  }
 </style>
 
   <style>
@@ -554,19 +609,29 @@
   <main>
     <!-- ภาพรวม -->
     <section id="v-overview" class="view active">
+      <!-- หน้าแรก: ปุ่มใหญ่ (มือถือเป็นหลัก) → แตะแล้วเปิดทีละหมวด · หมวดเดียวกับแท็บ "บริการ พช." ของประชาชน -->
+      <div class="hello"><b id="hello-name">สวัสดี</b><span id="hello-scope"></span></div>
       <div class="filters">
         <select id="o-fy" aria-label="ปีงบประมาณ"></select>
         <select id="o-district" aria-label="อำเภอ"><option value="">ทั้งจังหวัด</option></select>
       </div>
-      <div class="notice">🔒 ข้อมูลภายในสำหรับเจ้าหน้าที่ สพจ./สพอ. เท่านั้น ห้ามเผยแพร่หรือส่งต่อลิงก์</div>
-      <div id="o-hl" class="tiles hl"></div>
-      <div class="seg" id="o-seg"><button type="button" data-g="svc" class="on">🧭 ตามบริการ พช.</button><button type="button" data-g="group">📂 ตามหมวดงาน</button></div>
-      <div id="o-groups"></div>
+      <div id="o-home">
+        <div id="o-quick" class="qgrid"></div>
+        <h2 class="group-title">📌 ตัวเลขสำคัญ</h2>
+        <div id="o-hl" class="tiles hl"></div>
+        <div id="o-fd"></div>
+        <div class="notice">🔒 ข้อมูลภายในสำหรับเจ้าหน้าที่ สพจ./สพอ. เท่านั้น ห้ามเผยแพร่หรือส่งต่อลิงก์</div>
+      </div>
+      <div id="o-sub" class="hidden">
+        <button type="button" class="back" data-home>◀ หน้าแรก</button>
+        <div id="o-groups"></div>
+      </div>
       <p class="foot" id="o-foot"></p>
     </section>
 
     <!-- ดูข้อมูลรายโมดูล -->
     <section id="v-browse" class="view">
+      <button type="button" class="back" data-back>◀ กลับ</button>
       <select id="b-module" aria-label="เลือกงาน"></select>
       <p class="hint" id="b-desc"></p>
       <div class="filters three">
@@ -646,7 +711,7 @@
   </main>
 
   <nav class="bottom">
-    <button type="button" data-view="overview" class="on"><b>📊</b><span>ภาพรวม</span></button>
+    <button type="button" data-view="overview" class="on"><b>🏠</b><span>หน้าแรก</span></button>
     <button type="button" data-view="browse"><b>📁</b><span>ข้อมูล</span></button>
     <button type="button" data-view="entry" class="add"><b>＋</b><span>บันทึก</span></button>
     <button type="button" data-view="ask"><b>🤖</b><span>ถาม AI</span></button>
@@ -1264,6 +1329,8 @@ var HK = (function () {
 
   /* ---------- เรียกเซิร์ฟเวอร์ ---------- */
   function call(action, args) {
+    // แก้ข้อมูลแล้ว → กลับหน้าแรกต้องสรุปใหม่
+    if (/^d_(save|delete|import|cddSent|fileRun|fileStatus)$/.test(action) && !(args && args.dryRun)) S.stale = true;
     // เปิดบน GitHub Pages: เรียก Apps Script ผ่าน POST ?api=staff (text/plain = ไม่ต้อง preflight) ด้วย token เดิมจากลิงก์ LINE
     if (window.HK_API) {
       return fetch(window.HK_API + '?api=staff', { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1363,8 +1430,10 @@ var HK = (function () {
     S.modules.forEach(m => { S.byKey[m.key] = m; });
     $('#me').textContent = (S.me.nick || S.me.name) + ' · ' + (S.me.district ? 'พช.อ.' + S.me.district : 'สพจ.สงขลา');
     $('#nav-admin').classList.toggle('hidden', !S.me.isAdmin);
+    $('#hello-name').textContent = 'สวัสดี ' + (S.me.nick || S.me.name || '');
+    $('#hello-scope').textContent = S.me.district ? 'พช.อำเภอ' + S.me.district + ' · แก้ไขได้เฉพาะอำเภอของคุณ' : 'สพจ.สงขลา · ดูได้ทุกอำเภอ';
 
-    const yearOpts = S.years.map(y => '<option value="' + y + '"' + (y === S.fy ? ' selected' : '') + '>ปีงบประมาณ ' + y + '</option>').join('');
+    const yearOpts = S.years.map(y => '<option value="' + y + '"' + (y === S.fy ? ' selected' : '') + '>ปีงบฯ ' + y + '</option>').join('');
     $('#o-fy').innerHTML = yearOpts;
     $('#b-fy').innerHTML = yearOpts + '<option value="all">ทุกปี</option>';
     const dOpts = S.districts.map(x => '<option value="' + esc(x) + '">อ.' + esc(x) + '</option>').join('');
@@ -1378,7 +1447,28 @@ var HK = (function () {
     fillTambons();
     bind();
     renderAskExamples();
-    show(BOOT.view && (BOOT.view !== 'admin' || S.me.isAdmin) ? BOOT.view : 'overview');
+    // ปุ่มย้อนกลับของมือถือ: จำหน้าไว้ใน # (Apps Script ใช้ google.script.history · GitHub ใช้ history ของเบราว์เซอร์)
+    if (GS) GS.history.setChangeHandler(ev => route(ev.location && ev.location.hash));
+    else window.addEventListener('popstate', () => route(location.hash));
+    if (BOOT.view && (BOOT.view !== 'admin' || S.me.isAdmin)) show(BOOT.view, '', false);
+    else if (GS) { try { GS.url.getLocation(loc => route(loc.hash)); } catch (e) { route(''); } }
+    else route(location.hash);
+  }
+
+  /* ---------- เปลี่ยนหน้า ---------- */
+  const GS = window.google && google.script && google.script.history ? google.script : null;
+  const VIEWS = ['browse', 'entry', 'ask', 'admin'];
+  const SUB_RE = /^(g-[a-z]+|cdd|all)$/;
+  function route(hash) {
+    const h = String(hash || '').replace(/^#/, '');
+    if (VIEWS.indexOf(h) >= 0) show(h, '', false);
+    else show('overview', SUB_RE.test(h) ? h : '', false);
+  }
+  function pushHash(h) {
+    try {
+      if (GS) GS.history.push(null, null, h);
+      else if (location.hash.replace('#', '') !== h) history.pushState(null, '', h ? '#' + h : location.pathname + location.search);
+    } catch (e) { /* ไม่สำคัญ */ }
   }
 
   function groupedModuleOptions() {
@@ -1389,7 +1479,14 @@ var HK = (function () {
   }
 
   function bind() {
-    $$('nav.bottom button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+    $$('nav.bottom button').forEach(b => b.addEventListener('click', () => show(b.dataset.view, '')));
+    // ปุ่มใหญ่หน้าแรก · ◀ หน้าแรก · ◀ กลับ (กลับไปหมวดที่เปิดอยู่ก่อนหน้า)
+    document.addEventListener('click', e => {
+      const q = e.target.closest('[data-q]');
+      if (q) { const v = q.dataset.q; if (v.indexOf('v:') === 0) show(v.slice(2), ''); else show('overview', v); return; }
+      if (e.target.closest('[data-home]')) { show('overview', ''); return; }
+      if (e.target.closest('[data-back]')) show('overview', S.sub || '');
+    });
     HK.themeButton($('#theme-btn'), () => {
       if (S.lastOverview) renderOverviewGroups(S.lastOverview);
       if (S.current && $('#v-browse').classList.contains('active')) renderChart(S.current.mod, S.current.data);
@@ -1424,10 +1521,10 @@ var HK = (function () {
       if (el && el.classList.contains('wide') && !e.target.closest('h3')) return;
       if (el) openModule(el.dataset.module);
     });
-    $$('#o-seg button').forEach(b => b.addEventListener('click', () => {
-      try { localStorage.setItem('dash-group', b.dataset.g); } catch (e) { /* ไม่เป็นไร */ }
-      if (S.lastOverview) renderOverviewGroups(S.lastOverview);
-    }));
+    $('#o-fd').addEventListener('click', e => {
+      const act = e.target.closest('[data-fd], [data-fd-status]');
+      if (act) fdAction(act).catch(err => toast(err.message, 6000));
+    });
     $$('#a-seg button').forEach(b => b.addEventListener('click', () => {
       $$('#a-seg button').forEach(x => x.classList.toggle('on', x === b));
       ['staff', 'modules', 'log'].forEach(t => $('#a-' + t).classList.toggle('hidden', t !== b.dataset.tab));
@@ -1442,11 +1539,19 @@ var HK = (function () {
     show('browse');
   }
 
-  function show(view) {
+  // view = overview | browse | entry | ask | admin · sub (หน้าแรก) = '' | g-<หมวด> | cdd | all
+  function show(view, sub, push) {
+    if (view === 'admin' && !(S.me && S.me.isAdmin)) view = 'overview';
+    if (VIEWS.indexOf(view) < 0) view = 'overview';
+    const was = S.view;
+    S.view = view;
+    if (view === 'overview') S.sub = SUB_RE.test(sub || '') ? sub : '';
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + view));
     $$('nav.bottom button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+    if (push !== false) pushHash(view === 'overview' ? S.sub : view);
     window.scrollTo(0, 0);
-    if (view === 'overview') loadOverview();
+    // กลับมาหน้าแรกโดยยังไม่ได้แก้ข้อมูล → ใช้ผลสรุปเดิม (เร็ว ไม่ต้องรอเซิร์ฟเวอร์)
+    if (view === 'overview') { if (was && S.lastOverview && !S.stale) renderOverviewGroups(S.lastOverview); else loadOverview(); }
     if (view === 'browse') loadBrowse();
     if (view === 'entry') renderEntry();
     if (view === 'admin') loadAdmin();
@@ -1466,6 +1571,7 @@ var HK = (function () {
     const fy = $('#o-fy').value;
     const district = $('#o-district').value;
     const ov = await run(() => call('d_overview', { fy, district }), 'กำลังสรุปข้อมูล…');
+    S.stale = false;
     $('#o-hl').innerHTML = ov.highlights.map(h => '<div class="tile' + (h.hasData ? '' : ' nodata') + '" data-module="' + esc(h.module) + '">'
       + '<span class="ic">' + h.icon + '</span><b>' + esc(h.hasData ? h.text : 'ยังไม่มีข้อมูล') + '</b><span>' + esc(h.label) + '</span></div>').join('');
     S.lastOverview = ov;
@@ -1641,36 +1747,59 @@ var HK = (function () {
   }
 
   /** จัดกลุ่มการ์ด: ตามบริการ พช. (6 หมวด → เรื่อง → แท็บข้อมูล) หรือตามหมวดงานเดิม */
+  // หน้าแรก: ปุ่มใหญ่ = CDD Focus + 6 หมวดบริการ พช. (ชุดเดียวกับแท็บ "บริการ พช." ของประชาชน) + ทุกแท็บ + บันทึก + ถาม AI
+  function renderHome() {
+    const c = S.cdd && S.cdd.ready ? S.cdd : null;
+    const q = [];
+    if (c) {
+      const s = c.summary;
+      q.push(['cdd', '🎯', 'CDD Focus', s.overdue ? '⚠️ เลยกำหนด ' + s.overdue + ' รายการ' : c.nextDueText ? 'รอบถัดไป ' + c.nextDueText + ' (' + cfDays(c.nextDays) + ')' : 'ส่งครบทุกรอบแล้ว', '#B45309', s.overdue ? ' alert' : '']);
+    }
+    (S.services || []).forEach(g => q.push(['g-' + g.key, g.emoji, g.name, g.sub || '', g.color, '']));
+    q.push(['all', '📂', 'ทุกแท็บข้อมูล', 'ดูตามหมวดงาน · ' + S.modules.length + ' แท็บ', '#475569', '']);
+    q.push(['v:entry', '➕', 'บันทึกข้อมูล', 'กรอกทีละรายการ / นำเข้าไฟล์', '#0B2A78', '']);
+    if (S.ai) q.push(['v:ask', '🤖', 'ถาม AI', 'ถามเป็นภาษาธรรมดา', '#7C3AED', '']);
+    $('#o-quick').innerHTML = q.map(x => '<button type="button" class="qbtn' + x[5] + '" data-q="' + esc(x[0]) + '" style="--c:' + esc(x[4]) + '">'
+      + '<span class="qe" aria-hidden="true">' + x[1] + '</span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small></button>').join('');
+    $('#o-fd').innerHTML = fdBar();
+  }
+
+  // หน้าย่อย: เปิดทีละหมวด (S.sub) — g-<หมวด> · cdd · all (ตามหมวดงาน)
   function renderOverviewGroups(ov) {
+    renderHome();
+    const sub = S.sub || '';
+    $('#o-home').classList.toggle('hidden', !!sub);
+    $('#o-sub').classList.toggle('hidden', !sub);
     HK.destroyIn($('#o-groups'));
-    let mode = 'svc';
-    try { mode = localStorage.getItem('dash-group') || 'svc'; } catch (e) { /* ใช้ค่าเริ่มต้น */ }
-    if (!(S.services && S.services.length)) mode = 'group';
-    $$('#o-seg button').forEach(b => b.classList.toggle('on', b.dataset.g === mode));
-    $('#o-seg').classList.toggle('hidden', !(S.services && S.services.length));
+    if (!sub) { $('#o-groups').innerHTML = ''; return; }
     const byKey = {};
     const cfOn = !!(S.cdd && S.cdd.ready);
-    const modules = ov.modules.filter(m => !(cfOn && m.key === 'cdd_focus')); // CDD Focus แสดงเป็นแผงด้านบนแทนการ์ด
+    const modules = ov.modules.filter(m => !(cfOn && m.key === 'cdd_focus')); // CDD Focus แสดงเป็นแผงแทนการ์ด
     modules.forEach(m => { byKey[m.key] = m; });
-    if (mode === 'svc') {
-      const used = {};
-      let html = cfPanel() + fdBar() + S.services.map(g => '<h2 class="group-title" style="border-left:6px solid ' + esc(g.color) + ';padding-left:8px">' + g.emoji + ' ' + esc(g.name) + '</h2>'
-        + g.items.map(it => {
+    let html = '';
+    if (sub === 'cdd') {
+      html = cfPanel() || '<div class="empty">กำลังโหลด CDD Focus… (ถ้าไม่ขึ้น ให้ผู้ดูแลระบบกดเมนู 📊 5) CDD Focus 2570)</div>';
+    } else if (sub.indexOf('g-') === 0) {
+      const g = (S.services || []).find(x => 'g-' + x.key === sub);
+      if (g) {
+        const body = g.items.map(it => {
           const mods = it.modules.map(k => byKey[k]).filter(Boolean);
-          mods.forEach(m => { used[m.key] = true; });
           const fd = fdBlock(it.title);
           if (!mods.length && !fd) return '';
           return '<h3 class="svc-title">' + esc(it.title) + '</h3>' + (mods.length ? '<div class="mod-grid">' + mods.map(modCard).join('') + '</div>' : '') + fd;
-        }).join('')).join('');
-      const rest = modules.filter(m => !used[m.key]);
-      if (rest.length) html += '<h2 class="group-title">📂 แท็บอื่น ๆ</h2><div class="mod-grid">' + rest.map(modCard).join('') + '</div>';
-      $('#o-groups').innerHTML = html;
+        }).join('');
+        html = '<h2 class="group-title" style="border-left:6px solid ' + esc(g.color) + ';padding-left:8px">' + g.emoji + ' ' + esc(g.name) + '</h2>'
+          + '<p class="hint">' + esc(g.sub || '') + '</p>' + (body || '<div class="empty">ยังไม่มีแท็บข้อมูลในหมวดนี้</div>');
+      } else {
+        html = '<div class="empty">ไม่พบหมวดนี้</div>';
+      }
     } else {
       const groups = {};
       modules.forEach(m => { (groups[m.group] = groups[m.group] || []).push(m); });
-      $('#o-groups').innerHTML = cfPanel() + Object.keys(groups).map(g => '<h2 class="group-title">' + esc(g) + '</h2><div class="mod-grid">'
+      html = '<h2 class="group-title">📂 ทุกแท็บข้อมูล (ตามหมวดงาน)</h2>' + Object.keys(groups).map(g => '<h3 class="svc-title">' + esc(g) + '</h3><div class="mod-grid">'
         + groups[g].map(modCard).join('') + '</div>').join('');
     }
+    $('#o-groups').innerHTML = html;
     HK.mount();
   }
 
@@ -1753,6 +1882,25 @@ var HK = (function () {
       return;
     }
     const cols = areaCols(mod).concat(mod.fields.map(f => f.key));
+    // มือถือ: แสดงเป็นการ์ดทีละรายการ (ไม่ต้องเลื่อนตารางซ้าย-ขวา) ปุ่มแก้ไข/ลบใหญ่กดง่าย
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) {
+      const MAX = 200;
+      const area = areaCols(mod);
+      $('#b-table').innerHTML = rows.slice(0, MAX).map((r, i) => {
+        const title = area.map(k => { const v = cellVal(mod, k, r); return v === '' || v == null ? '' : (k === 'fy' ? 'ปี ' + v : k === 'district' ? 'อ.' + v : k === 'tambon' && r.tambon ? 'ต.' + v : v); }).filter(Boolean).join(' · ');
+        const kv = mod.fields.map(f => {
+          const v = cellVal(mod, f.key, r);
+          const unit = f.unit && NUM_TYPES.indexOf(f.type) >= 0 && String(f.label).indexOf(f.unit) < 0 ? ' ' + f.unit : '';
+          return v === '' || v == null ? '' : '<div class="kv"><span>' + esc(f.label) + '</span><b>' + esc(v) + esc(unit) + '</b></div>';
+        }).join('');
+        return '<div class="rcard"><div class="rc-head">' + esc(title || 'รายการ') + '</div>' + (kv || '<div class="empty-mini">ยังไม่ได้กรอกตัวเลข</div>')
+          + (r.note ? '<div class="rc-note">📝 ' + esc(r.note) + '</div>' : '') + '<div class="rc-at">บันทึกเมื่อ ' + esc(r.updatedAt || '-') + '</div>'
+          + (canEdit(r.district) ? '<div class="rc-act"><button type="button" class="ghost" data-edit="' + i + '">✏️ แก้ไข</button><button type="button" class="danger" data-del="' + i + '">🗑 ลบ</button></div>' : '')
+          + '</div>';
+      }).join('') + (rows.length > MAX ? '<p class="hint" style="text-align:center">แสดง ' + MAX + ' รายการแรก — เลือกอำเภอ/ตำบล หรือพิมพ์ค้นหาเพื่อดูเพิ่ม</p>' : '');
+      bindRowActions(mod, rows);
+      return;
+    }
     const head = cols.map(k => {
       const f = mod.fields.find(x => x.key === k);
       return '<th class="' + (f && NUM_TYPES.indexOf(f.type) >= 0 ? 'num' : '') + '">' + esc(f ? f.label : COMMON[k]) + '</th>';
@@ -1765,6 +1913,10 @@ var HK = (function () {
       + (canEdit(r.district) ? '<button type="button" class="ghost" data-edit="' + i + '">✏️</button> <button type="button" class="danger" data-del="' + i + '">🗑</button>' : '')
       + '</td></tr>').join('');
     $('#b-table').innerHTML = '<table class="data"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>';
+    bindRowActions(mod, rows);
+  }
+
+  function bindRowActions(mod, rows) {
     $$('[data-edit]', $('#b-table')).forEach(b => b.addEventListener('click', () => {
       S.editing = rows[Number(b.dataset.edit)];
       $('#e-module').value = mod.key;
