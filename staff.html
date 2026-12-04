@@ -333,7 +333,21 @@
   .fd-card .badge.st-err { background: #fee2e2; color: #b91c1c; }
   .fd-sum { white-space: pre-line; font-size: 13px; background: #fff; border-radius: 8px; padding: 6px 8px; margin: 8px 0; }
   .fd-err { color: #b91c1c; font-size: 13px; margin: 6px 0; }
-  .fd-act { margin-top: 8px; }
+  .fd-act { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  /* v42 หน้าแยกเรื่อง */
+  .tchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; align-items: center; }
+  .tchips .lbl { font-size: 14px; color: var(--muted); margin-right: 2px; }
+  .tchip { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font: 500 15px/1.2 Kanit, Sarabun, sans-serif; cursor: pointer; box-shadow: var(--shadow); }
+  .tchip:active { transform: scale(.97); }
+  .qbtn.topic { min-height: 96px; }
+  .qbtn.topic .qe { font-size: 26px; }
+  .t-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 2px 0 6px; }
+  .t-head h2 { margin: 0; }
+  .t-crumb { font-size: 14px; color: var(--muted); }
+  .t-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+  .t-act button { min-height: 48px; }
+  .back-row { display: flex; flex-wrap: wrap; gap: 8px; }
   /* แดชบอร์ด จปฐ. */
   .fd-card.wide, .mod-card.wide { grid-column: 1 / -1; cursor: default; }
   .mod-card.wide h3 { cursor: pointer; }
@@ -617,6 +631,7 @@
       </div>
       <div id="o-home">
         <div id="o-quick" class="qgrid"></div>
+        <div id="o-chips" class="tchips"></div>
         <h2 class="group-title">📌 ตัวเลขสำคัญ</h2>
         <div id="o-hl" class="tiles hl"></div>
         <div id="o-fd"></div>
@@ -1308,8 +1323,10 @@ var HK = (function () {
     if (h.get('t')) history.replaceState(null, '', location.pathname + location.search);
     var view = h.get('view') || '';
     var mod = h.get('module') || '';
+    var go = h.get('go') || '';
     return { token: /^[a-f0-9]{32}$/.test(t) ? t : '', view: ['overview', 'browse', 'entry', 'ask', 'admin'].indexOf(view) >= 0 ? view : '',
-      module: /^[a-z0-9_]{2,40}$/.test(mod) ? mod : '', district: h.get('district') || '' };
+      module: /^[a-z0-9_]{2,40}$/.test(mod) ? mod : '', district: h.get('district') || '',
+      go: /^(g-[a-z]+|t-[a-z0-9_]+|cdd|all)$/.test(go) ? go : '' };
   })();</script>
   <script>
 (function () {
@@ -1451,6 +1468,7 @@ var HK = (function () {
     if (GS) GS.history.setChangeHandler(ev => route(ev.location && ev.location.hash));
     else window.addEventListener('popstate', () => route(location.hash));
     if (BOOT.view && (BOOT.view !== 'admin' || S.me.isAdmin)) show(BOOT.view, '', false);
+    else if (BOOT.go && SUB_RE.test(BOOT.go)) show('overview', BOOT.go);
     else if (GS) { try { GS.url.getLocation(loc => route(loc.hash)); } catch (e) { route(''); } }
     else route(location.hash);
   }
@@ -1458,7 +1476,7 @@ var HK = (function () {
   /* ---------- เปลี่ยนหน้า ---------- */
   const GS = window.google && google.script && google.script.history ? google.script : null;
   const VIEWS = ['browse', 'entry', 'ask', 'admin'];
-  const SUB_RE = /^(g-[a-z]+|cdd|all)$/;
+  const SUB_RE = /^(g-[a-z]+|t-[a-z0-9_]+|cdd|all)$/;
   function route(hash) {
     const h = String(hash || '').replace(/^#/, '');
     if (VIEWS.indexOf(h) >= 0) show(h, '', false);
@@ -1511,6 +1529,8 @@ var HK = (function () {
     $('#ask-q').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
     $('#ask-new').addEventListener('click', () => { call('d_forget').catch(() => {}); $('#chat').innerHTML = ''; toast('เริ่มบทสนทนาใหม่'); });
     $('#o-groups').addEventListener('click', e => {
+      const ta = e.target.closest('[data-tact]');
+      if (ta) { e.stopPropagation(); topicAction(ta.dataset.tact, ta.dataset.mod); return; }
       const act = e.target.closest('[data-fd], [data-fd-status]');
       if (act) { e.stopPropagation(); fdAction(act).catch(err => toast(err.message, 6000)); return; }
       const cf = e.target.closest('[data-cf]');
@@ -1539,7 +1559,17 @@ var HK = (function () {
     show('browse');
   }
 
-  // view = overview | browse | entry | ask | admin · sub (หน้าแรก) = '' | g-<หมวด> | cdd | all
+  // ปุ่มในหน้าเรื่อง: ดูรายการ / เพิ่มข้อมูล / แม่แบบ CSV ของแท็บข้อมูลนั้น
+  function topicAction(act, key) {
+    if (!S.byKey[key]) return;
+    if (act === 'list') { openModule(key); return; }
+    $('#e-module').value = key;
+    S.editing = null;
+    if (act === 'add') { setTab('form'); show('entry'); return; }
+    if (act === 'tpl') { setTab('import'); show('entry'); downloadTemplate(); }
+  }
+
+  // view = overview | browse | entry | ask | admin · sub (หน้าแรก) = '' | g-<หมวด> | t-<เรื่อง> | cdd | all
   function show(view, sub, push) {
     if (view === 'admin' && !(S.me && S.me.isAdmin)) view = 'overview';
     if (VIEWS.indexOf(view) < 0) view = 'overview';
@@ -1693,8 +1723,8 @@ var HK = (function () {
     const lr = f.lastRun;
     return '<div class="card fd-bar"><div><b>📁 แดชบอร์ดจากไฟล์</b> · <a href="' + esc(f.rootUrl) + '" target="_blank" rel="noopener">เปิดโฟลเดอร์ข้อมูลรวม</a></div>'
       + '<div class="sub">' + (lr ? 'ประมวลผลล่าสุด ' + esc(lr.at) + ' · อ่านใหม่ ' + lr.processed + ' ไฟล์' + (lr.remaining ? ' · ค้าง ' + lr.remaining : '') : 'ยังไม่เคยประมวลผล')
-      + ' · ระบบอ่านไฟล์ใหม่อัตโนมัติทุกคืน 02:00 น.' + (f.aiReady ? '' : ' · ⚠️ ยังไม่ได้เชื่อม Gemini') + '</div>'
-      + (f.canManage ? '<button type="button" class="primary" data-fd="run">🤖 ประมวลผลไฟล์ใหม่ตอนนี้</button>' : '') + '</div>';
+      + ' · ระบบอ่านไฟล์ใหม่ทุกคืน 02:00 น. (รายงานมาตรฐานอ่านด้วยโค้ด · ไฟล์อื่นกด 🤖 ทีละไฟล์)' + (f.aiReady ? '' : ' · ⚠️ ยังไม่ได้เชื่อม Gemini') + '</div>'
+      + (f.canManage ? '<button type="button" class="primary" data-fd="run">📂 อ่านไฟล์ใหม่ตอนนี้</button>' : '') + '</div>';
   }
 
   function fdBlock(title) {
@@ -1707,7 +1737,8 @@ var HK = (function () {
   /* ---------- แดชบอร์ด จปฐ.: วาดด้วยกราฟใน HookCharts.html (ใช้ร่วมกับหน้าเว็บประชาชน) ---------- */
 
   function fdCard(f) {
-    const st = { 'เผยแพร่': 'ok', 'รอตรวจ': 'wait', 'ไม่เผยแพร่': 'off', 'อ่านไม่ได้': 'err' }[f.status] || '';
+    const st = { 'เผยแพร่': 'ok', 'รอตรวจ': 'wait', 'ไม่เผยแพร่': 'off', 'อ่านไม่ได้': 'err', 'รอให้ AI อ่าน': 'wait' }[f.status] || '';
+    const needAi = f.status === 'รอให้ AI อ่าน';
     const rich = f.detail && /^jpt_/.test(f.detail.kind || '');
     let html = '<div class="card fd-card' + (rich || (f.byDistrict[0] && f.byDistrict[0].rows.length > 2) ? ' wide' : '') + '"><h3>' + esc(f.title) + '</h3>'
       + '<div><span class="badge ' + (/AI/.test(f.method) ? 'ai' : rich ? 'jpt' : '') + '">' + (/AI/.test(f.method) ? '🤖 ' : rich ? '🏠 ' : '📊 ') + esc(f.method || 'ยังไม่อ่าน') + '</span>'
@@ -1724,7 +1755,11 @@ var HK = (function () {
     if (rich) html += '<div class="sub">อ่านจากรายงานมาตรฐานของระบบ จปฐ. ด้วยโค้ดโดยตรง (ไม่ใช้ AI)</div>';
     html += '<div class="sub">📄 <a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a> · อ่านเมื่อ ' + esc(f.processedAt)
       + (f.approvedBy ? ' · เผยแพร่โดย ' + esc(f.approvedBy) : '') + '</div>';
-    if (S.files.canManage && !f.error) {
+    if (needAi && S.files.canManage) {
+      html += '<div class="fd-act">' + (S.files.aiReady
+        ? '<button type="button" class="primary" data-fd="ai" data-id="' + esc(f.fileId) + '">🤖 ให้ AI ช่วยอ่าน (ใช้โควตา 1 ครั้ง)</button>'
+        : '<div class="sub">⚠️ ยังไม่ได้เชื่อม Gemini — กรอกด้วยแม่แบบ CSV แทน</div>') + '</div>';
+    } else if (S.files.canManage && !f.error) {
       html += '<div class="fd-act">' + (f.status === 'เผยแพร่'
         ? '<button type="button" class="ghost" data-fd-status="ไม่เผยแพร่" data-id="' + esc(f.fileId) + '">ซ่อนจากประชาชน</button>'
         : '<button type="button" class="primary" data-fd-status="เผยแพร่" data-id="' + esc(f.fileId) + '">✅ เผยแพร่ตัวเลขรวมให้ประชาชน</button>') + '</div>';
@@ -1737,8 +1772,11 @@ var HK = (function () {
       const msg = await run(() => call('d_fileSetup'), 'กำลังสร้างโฟลเดอร์…');
       toast(String(msg).split('\n')[0], 5000);
     } else if (el.dataset.fd === 'run') {
-      const r = await run(() => call('d_fileRun'), 'AI กำลังอ่านไฟล์… (อาจใช้เวลาหลายนาที)');
+      const r = await run(() => call('d_fileRun'), 'กำลังอ่านไฟล์ใหม่…');
       toast('อ่านใหม่ ' + r.processed + ' ไฟล์' + (r.errors ? ' (อ่านไม่ได้ ' + r.errors + ')' : '') + (r.remaining ? ' · ค้าง ' + r.remaining + ' กดอีกครั้ง' : ''), 6000);
+    } else if (el.dataset.fd === 'ai') {
+      const r = await run(() => call('d_fileAi', { fileId: el.dataset.id }), '🤖 AI กำลังอ่านไฟล์… (ราว 10–60 วินาที)');
+      toast(r.ok ? '✅ AI อ่านแล้ว — ตรวจตัวเลขก่อนกดเผยแพร่' : '⚠️ ' + r.error, 6000);
     } else if (el.dataset.fdStatus) {
       await run(() => call('d_fileStatus', { fileId: el.dataset.id, status: el.dataset.fdStatus }));
       toast(el.dataset.fdStatus === 'เผยแพร่' ? 'เผยแพร่ตัวเลขรวมแล้ว' : 'ซ่อนจากประชาชนแล้ว');
@@ -1756,12 +1794,73 @@ var HK = (function () {
       q.push(['cdd', '🎯', 'CDD Focus', s.overdue ? '⚠️ เลยกำหนด ' + s.overdue + ' รายการ' : c.nextDueText ? 'รอบถัดไป ' + c.nextDueText + ' (' + cfDays(c.nextDays) + ')' : 'ส่งครบทุกรอบแล้ว', '#B45309', s.overdue ? ' alert' : '']);
     }
     (S.services || []).forEach(g => q.push(['g-' + g.key, g.emoji, g.name, g.sub || '', g.color, '']));
+    q.push(['otop', '🛍️', 'แดชบอร์ด OTOP', 'กลุ่ม · สินค้า · แผนที่ · ห่วงโซ่ (AI)', '#C2410C', '']);
     q.push(['all', '📂', 'ทุกแท็บข้อมูล', 'ดูตามหมวดงาน · ' + S.modules.length + ' แท็บ', '#475569', '']);
     q.push(['v:entry', '➕', 'บันทึกข้อมูล', 'กรอกทีละรายการ / นำเข้าไฟล์', '#0B2A78', '']);
     if (S.ai) q.push(['v:ask', '🤖', 'ถาม AI', 'ถามเป็นภาษาธรรมดา', '#7C3AED', '']);
-    $('#o-quick').innerHTML = q.map(x => '<button type="button" class="qbtn' + x[5] + '" data-q="' + esc(x[0]) + '" style="--c:' + esc(x[4]) + '">'
-      + '<span class="qe" aria-hidden="true">' + x[1] + '</span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small></button>').join('');
+    const inner = x => '<span class="qe" aria-hidden="true">' + x[1] + '</span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small>';
+    // OTOP = หน้าแยก (otop.html บน GitHub ใช้ token เดียวกันจาก sessionStorage · Apps Script = ?app=otop)
+    const otopHref = window.HK_API ? 'otop.html' : (BOOT.web || '') + '?t=' + encodeURIComponent(BOOT.token) + '&app=otop';
+    $('#o-quick').innerHTML = q.map(x => x[0] === 'otop'
+      ? '<a class="qbtn" href="' + esc(otopHref) + '" target="_top" style="--c:' + esc(x[4]) + ';text-decoration:none">' + inner(x) + '</a>'
+      : '<button type="button" class="qbtn' + x[5] + '" data-q="' + esc(x[0]) + '" style="--c:' + esc(x[4]) + '">' + inner(x) + '</button>').join('');
     $('#o-fd').innerHTML = fdBar();
+    const chips = TOPIC_SHORTCUTS.map(k => { const t = topicOf(k); if (t) t.short = TOPIC_SHORT[k] || t.short; return t; }).filter(Boolean);
+    $('#o-chips').innerHTML = chips.length ? '<span class="lbl">⚡ เรื่องที่ใช้บ่อย</span>' + chips.map(t => '<button type="button" class="tchip" data-q="t-' + esc(t.key) + '">'
+      + esc(t.icon + ' ' + t.short) + '</button>').join('') : '';
+  }
+
+  /* ---------- หน้าแยกเรื่อง (#t-<คีย์>) ---------- */
+  // ทางลัดหน้าแรก (เรียงตามที่ใช้บ่อย) — คีย์แท็บข้อมูลที่เป็นตัวแทนของเรื่อง
+  const TOPIC_SHORTCUTS = ['jpt_progress', 'sufficiency', 'otop_sales', 'women_fund', 'kkkj', 'projects'];
+  const TOPIC_SHORT = { jpt_progress: 'จปฐ.', sufficiency: 'เศรษฐกิจพอเพียง', otop_sales: 'OTOP', women_fund: 'กองทุนสตรี', kkkj: 'กข.คจ.', projects: 'โครงการ' };
+
+  /** หาเรื่องจากคีย์: เรื่องในหมวดบริการ (คีย์ = แท็บข้อมูลแรก / svc…) หรือแท็บข้อมูลเดี่ยวที่ไม่อยู่ในหมวด */
+  function topicOf(key) {
+    let found = null;
+    (S.services || []).some(g => g.items.some(it => {
+      if (it.key === key || it.modules.indexOf(key) >= 0) { found = { key: it.key, title: it.title, modules: it.modules, group: g }; return true; }
+      return false;
+    }));
+    const m = S.byKey[found ? found.modules[0] : key];
+    if (!found && !m) return null;
+    if (!found) found = { key, title: m.name, modules: [key], group: null };
+    found.icon = m ? m.icon : (found.group ? found.group.emoji : '📁');
+    found.short = m && found.modules.length === 1 ? m.name : found.title;
+    found.short = found.short.replace(/\s*[—(].*$/, '').slice(0, 26);
+    return found;
+  }
+
+  // ปุ่มเรื่องในหน้าหมวด: บอกจำนวนแถว/ไฟล์ให้เห็นก่อนแตะ
+  function topicButton(it, byKey, color) {
+    const mods = it.modules.map(k => byKey[k]).filter(Boolean);
+    const rows = mods.reduce((a, m) => a + (m.count || 0), 0);
+    const fs = S.files && S.files.ready && S.files.services[it.title];
+    const nf = fs ? fs.files.length : 0;
+    const m0 = S.byKey[it.modules[0]];
+    const info = [mods.length ? (rows ? num(rows) + ' แถว' : 'ยังไม่มีข้อมูลปีนี้') : '', nf ? '📁 ' + nf + ' ไฟล์' : ''].filter(Boolean).join(' · ') || 'ยังไม่มีข้อมูล';
+    return '<button type="button" class="qbtn topic" data-q="t-' + esc(it.key) + '" style="--c:' + esc(color) + '">'
+      + '<span class="qe" aria-hidden="true">' + (m0 ? m0.icon : '📁') + '</span><b>' + esc(it.title) + '</b><small>' + esc(info) + '</small></button>';
+  }
+
+  function renderTopic(key, byKey) {
+    const t = topicOf(key);
+    if (!t) return '<div class="empty">ไม่พบเรื่องนี้</div>';
+    const mods = t.modules.map(k => byKey[k]).filter(Boolean);
+    const main = S.byKey[t.modules[0]];
+    const canAdd = main && (S.me.canEditAll || !!S.me.district);
+    let html = (t.group ? '<div class="back-row"><button type="button" class="back" data-q="g-' + esc(t.group.key) + '">◀ ' + esc(t.group.emoji + ' ' + t.group.name) + '</button></div>' : '')
+      + '<div class="t-head"><h2 class="group-title"' + (t.group ? ' style="border-left:6px solid ' + esc(t.group.color) + ';padding-left:8px"' : '') + '>'
+      + esc(t.icon + ' ' + t.title) + '</h2></div>';
+    if (main) {
+      html += '<div class="t-act"><button type="button" class="primary" data-tact="list" data-mod="' + esc(main.key) + '">📋 ดูรายการ / แก้ไข</button>'
+        + (canAdd ? '<button type="button" class="ghost" data-tact="add" data-mod="' + esc(main.key) + '">➕ เพิ่มข้อมูล</button>'
+        + '<button type="button" class="ghost" data-tact="tpl" data-mod="' + esc(main.key) + '">⬇️ แม่แบบ CSV (กรอกแล้วนำเข้า ไม่ใช้ AI)</button>' : '') + '</div>';
+    }
+    html += mods.length ? '<div class="mod-grid">' + mods.map(modCard).join('') + '</div>' : '';
+    html += fdBlock(t.title);
+    if (!mods.length && !fdBlock(t.title)) html += '<div class="empty">ยังไม่มีแท็บข้อมูลหรือไฟล์ของเรื่องนี้</div>';
+    return html;
   }
 
   // หน้าย่อย: เปิดทีละหมวด (S.sub) — g-<หมวด> · cdd · all (ตามหมวดงาน)
@@ -1779,17 +1878,14 @@ var HK = (function () {
     let html = '';
     if (sub === 'cdd') {
       html = cfPanel() || '<div class="empty">กำลังโหลด CDD Focus… (ถ้าไม่ขึ้น ให้ผู้ดูแลระบบกดเมนู 📊 5) CDD Focus 2570)</div>';
+    } else if (sub.indexOf('t-') === 0) {
+      html = renderTopic(sub.slice(2), byKey);
     } else if (sub.indexOf('g-') === 0) {
       const g = (S.services || []).find(x => 'g-' + x.key === sub);
       if (g) {
-        const body = g.items.map(it => {
-          const mods = it.modules.map(k => byKey[k]).filter(Boolean);
-          const fd = fdBlock(it.title);
-          if (!mods.length && !fd) return '';
-          return '<h3 class="svc-title">' + esc(it.title) + '</h3>' + (mods.length ? '<div class="mod-grid">' + mods.map(modCard).join('') + '</div>' : '') + fd;
-        }).join('');
+        const body = g.items.map(it => topicButton(it, byKey, g.color)).join('');
         html = '<h2 class="group-title" style="border-left:6px solid ' + esc(g.color) + ';padding-left:8px">' + g.emoji + ' ' + esc(g.name) + '</h2>'
-          + '<p class="hint">' + esc(g.sub || '') + '</p>' + (body || '<div class="empty">ยังไม่มีแท็บข้อมูลในหมวดนี้</div>');
+          + '<p class="hint">' + esc(g.sub || '') + ' · แตะเรื่องเพื่อเปิดแดชบอร์ดของเรื่องนั้น</p>' + (body ? '<div class="qgrid">' + body + '</div>' : '<div class="empty">ยังไม่มีเรื่องในหมวดนี้</div>');
       } else {
         html = '<div class="empty">ไม่พบหมวดนี้</div>';
       }

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>แดชบอร์ด OTOP จังหวัดสงขลา (เจ้าหน้าที่)</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#667085;--line:#e4e7ef;--navy:#1d3a8a;--gold:#c9a227;--green:#15803d;--red:#c2410c;
+  --A:#0f766e;--B:#2563eb;--C:#a16207;--D:#6b7280;--r:16px;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;line-height:1.55}
+button,select,input{font:inherit}
+header{background:linear-gradient(120deg,#16307a,#2547a8);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0002}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0;flex:1;min-width:200px}
+h1 small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
+.back{text-decoration:none;white-space:nowrap}
+.fsbtn{background:#ffffff22;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+nav button{background:none;border:0;color:#dbe4ff;padding:10px 14px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap;font-weight:600;min-height:48px}
+nav button.on{background:var(--bg);color:var(--navy)}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.filters select,.filters input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{background:#e8eefc;color:var(--navy);border:0;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.9rem}
+.note{color:var(--mute);font-size:.88rem}
+.warn{background:#fff7e6;border:1px solid #f5d38a;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 1px 3px #0001;border-top:4px solid var(--navy)}
+.kpi b{display:block;font-size:1.55rem;color:var(--navy);line-height:1.2}
+.kpi span{color:var(--mute);font-size:.88rem}
+.sec{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 1px 3px #0001;margin-bottom:14px}
+.sec h2{font-size:1.08rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.sec h2 .sp{flex:1}
+.bars .row{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:8px;padding:5px 4px;border-radius:10px;cursor:pointer}
+.bars .row:hover{background:#f0f4ff}
+.bars.wide .row{grid-template-columns:minmax(150px,34%) 1fr 60px}
+.bars .track{background:#eef1f7;border-radius:8px;height:22px;overflow:hidden;display:flex}
+.bars .fill{height:100%}
+.bars .val{text-align:right;font-weight:600;font-size:.92rem}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f7f9ff;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:left;min-height:96px}
+.tile:hover{border-color:var(--navy)}
+.tile .ic{font-size:1.6rem}
+.tile b{display:block}
+.tile span{color:var(--mute);font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pcard{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px #0001;cursor:pointer;display:flex;flex-direction:column;border:0;padding:0;text-align:left}
+.pcard .ph{aspect-ratio:1/1;background:#eef1f7 center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#b6bfd1}
+.pcard .ph{overflow:hidden}
+.pcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapwrap .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.pcard .bd{padding:10px 12px 12px}
+.pcard .nm{font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .gp{color:var(--mute);font-size:.85rem;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.grade{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;border-radius:8px;color:#fff;font-weight:700;font-size:.85rem;padding:0 7px}
+.pcard .grade{position:absolute;top:8px;left:8px}
+.g-A{background:var(--A)}.g-B{background:var(--B)}.g-C{background:var(--C)}.g-D{background:var(--D)}.g--{background:#9ca3af}
+.tag{display:inline-block;background:#eef1f7;border-radius:8px;padding:2px 8px;font-size:.8rem;margin:2px 4px 0 0;color:#344054}
+.list{display:grid;gap:10px}
+.gcard{background:var(--card);border-radius:var(--r);padding:12px 14px;box-shadow:0 1px 3px #0001;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
+.gcard .nm{font-weight:700;cursor:pointer;color:var(--navy)}
+.gcard .meta{color:var(--mute);font-size:.86rem}
+.contacts{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.cbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:.88rem;min-height:40px}
+.cbtn:hover{border-color:var(--navy)}
+.cbtn.tel{background:#ecfdf3;border-color:#abefc6;color:#05603a;font-weight:600}
+.thumbs{display:flex;gap:6px;overflow-x:auto}
+.thumbs img,.thumbs .nop{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eef1f7;flex:0 0 auto;cursor:pointer}
+.more{display:block;margin:14px auto;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;min-height:48px}
+.btn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f7f9ff;position:sticky;top:0}
+td.n,th.n{text-align:right}
+.tbl{overflow:auto;max-height:520px}
+.st-ok{color:var(--green);font-weight:600}.st-part{color:var(--C);font-weight:600}.st-no{color:var(--red);font-weight:600}
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,96vw);max-height:92vh;box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0b1220aa}
+.dlg{padding:16px 18px 20px;overflow:auto;max-height:92vh}
+.dlg .x{position:sticky;top:0;float:right;background:#fff;border:1px solid var(--line);border-radius:12px;width:44px;height:44px;font-size:1.2rem;cursor:pointer}
+.dlg h3{margin:0 0 4px;font-size:1.25rem;padding-right:50px}
+.dlg .big{width:100%;max-height:380px;object-fit:contain;background:#f3f5f9;border-radius:14px;margin:8px 0}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:.93rem;margin:8px 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.box{background:#f7f9ff;border-radius:12px;padding:10px 12px;margin:8px 0;white-space:pre-line}
+.box h4{margin:0 0 4px;font-size:.95rem;color:var(--navy)}
+.empty{text-align:center;color:var(--mute);padding:30px}
+.role{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;margin:3px 4px 0 0;white-space:nowrap}
+.role.r-up,span.r-up{background:#ecfdf3;color:#15803d}.role.r-mid,span.r-mid{background:#eff4ff;color:#1d4ed8}.role.r-down,span.r-down{background:#fff4ed;color:#c2410c}
+.chip.sm{font-size:.78rem;padding:3px 10px;margin-top:3px}
+.ai{background:#f3f0ff;border:1px solid #d9d0ff;color:#3b2a85;border-radius:12px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.flow .arrow{align-self:center;font-size:1.4rem;color:#98a2b3}
+.rcard{border:2px solid transparent;border-radius:16px;padding:12px;text-align:left;cursor:pointer;min-height:120px}
+.rcard .ic{font-size:1.8rem}.rcard b{display:block;font-size:1.05rem}.rcard span{font-size:.84rem;color:#475467}
+.rcard.r-up{background:#ecfdf3}.rcard.r-mid{background:#eff4ff}.rcard.r-down{background:#fff4ed}
+.rcard.r-up b{color:#15803d}.rcard.r-mid b{color:#1d4ed8}.rcard.r-down b{color:#c2410c}
+.rcard.on{border-color:var(--ink)}
+.chains{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.chain{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;min-height:84px}
+.chain:hover{border-color:var(--navy)}.chain.on{border-color:var(--gold);box-shadow:0 0 0 2px #f5e3a3}
+.chain .cn{font-weight:700}.chain .cf{display:flex;gap:4px;align-items:center;margin-top:4px;font-size:.88rem;color:#98a2b3}
+.chain .cf span{border-radius:8px;padding:1px 6px;font-weight:600;white-space:nowrap}
+.gapt{font-size:.76rem;color:#b54708;margin-top:4px}
+.cdet{background:#fffbeb;border:1px solid #f5e3a3;border-radius:14px;padding:12px 14px;margin-top:12px;scroll-margin-top:150px}
+.cdet h3{margin:0 0 6px}.cdet p{margin:4px 0}.gapl{color:#b54708}
+.ccols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.ccol{background:#fff;border-radius:12px;padding:8px 10px;font-size:.9rem;max-height:440px;overflow:auto}.ccol h4{margin:0 0 6px}
+.ccol.r-up h4{color:#15803d}.ccol.r-mid h4{color:#1d4ed8}.ccol.r-down h4{color:#c2410c}
+.ccol div{padding:2px 0}
+.glink{color:var(--navy);font-weight:600;text-decoration:none}.glink:hover{text-decoration:underline}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.pair{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fcfcfd}
+.pair .pt{font-size:.8rem;font-weight:700;color:#6941c6;margin-bottom:4px}
+.pab{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:start}.parr{color:#98a2b3;font-size:1.1rem}
+.gaps{margin:0;padding-left:20px}.gaps li{margin:6px 0}.gaps a{color:var(--navy);font-weight:600}
+details.sec summary{cursor:pointer;min-height:32px}
+.vcbox{white-space:normal}.vcbox ul{margin:6px 0 0;padding-left:20px;font-size:.92rem}
+.links{display:grid;gap:8px}.lk{background:#fff;border-radius:10px;padding:8px 10px}
+.lt{display:inline-block;font-size:.78rem;font-weight:700;border-radius:8px;padding:2px 8px;background:#f4ebff;color:#6941c6}
+.lt.t-buy,.lt.t-sell{background:#ecfdf3;color:#15803d}.lt.t-market,.lt.t-collect{background:#fff4ed;color:#c2410c}.lt.t-input{background:#fef7c3;color:#854a0e}
+@media (max-width:760px){.flow{grid-template-columns:1fr;gap:4px}.flow .arrow{transform:rotate(90deg);justify-self:center;font-size:1rem;line-height:1}
+  .rcard{min-height:0;padding:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}.rcard .ic{grid-row:span 2;font-size:1.5rem}
+  .chains{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chain{padding:8px;min-height:0;min-width:0}.chain .cf{gap:2px;font-size:.8rem;flex-wrap:wrap}.chain .cf span{padding:1px 3px}.ccols{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.mapbox{background:var(--card);border-radius:var(--r);padding:12px;box-shadow:0 1px 3px #0001;position:sticky;top:140px}
+.mapsvg{width:100%;height:auto;max-height:78vh;display:block;margin:0 auto}
+.mapsvg path{stroke:#fff;stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+.mapsvg path:hover{opacity:.82}
+.mapsvg path.sel{stroke:var(--gold);stroke-width:3.2}
+.mapsvg .lab{font-size:9.5px;fill:#1d2433;text-anchor:middle;paint-order:stroke;stroke:#ffffffd9;stroke-width:3px;pointer-events:none;font-weight:600}
+.mapsvg .lab.v{font-size:11px;font-weight:700}
+.mapsvg .lab.dark{fill:#fff;stroke:#0b1a4ad0}
+.mapsvg .water{font-size:9px;fill:#5b7fb3;font-style:italic;text-anchor:middle;pointer-events:none}
+.metrics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.metrics button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:42px}
+.metrics button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grad{height:12px;border-radius:6px;margin:8px 0 2px}
+.gradlab{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute)}
+.rank tr{cursor:pointer}.rank tr:hover td{background:#f0f4ff}.rank tr.sel td{background:#fff6d6}
+.dhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dhead h2{flex:1;margin:0}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}.mapbox{position:static}.mapsvg{max-height:62vh}}
+footer{color:var(--mute);font-size:.82rem;text-align:center;padding:20px 10px 40px}
+@media (max-width:640px){header{position:static}h1 small{font-size:.72rem}.bars .row{grid-template-columns:84px 1fr 56px}.bars.wide .row{grid-template-columns:42% 1fr 44px}.kv{grid-template-columns:1fr}.kv dt{font-weight:600;color:var(--ink)}.grid{grid-template-columns:repeat(2,1fr);gap:8px}h1{font-size:1.1rem}}
+@media print{header nav,.filters,.more,.btn{display:none}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="fsbtn back" id="back" href="#" target="_top">◀ คลังข้อมูล</a>
+    <h1>🛍️ แดชบอร์ด OTOP จังหวัดสงขลา<small id="sub">กำลังโหลด…</small></h1>
+    <button class="fsbtn" data-fs="-1" aria-label="ลดขนาดตัวอักษร">ก−</button>
+    <button class="fsbtn" data-fs="1" aria-label="เพิ่มขนาดตัวอักษร">ก+</button>
+  </div>
+  <nav id="tabs">
+    <button data-tab="ov" class="on">📊 ภาพรวม</button>
+    <button data-tab="mp">🗺️ แผนที่สงขลา</button>
+    <button data-tab="pr">🛍️ ผลิตภัณฑ์</button>
+    <button data-tab="gr">🏠 กลุ่มผู้ประกอบการ</button>
+    <button data-tab="sc">🔗 ห่วงโซ่อุปทาน</button>
+  </nav>
+</header>
+<main>
+  <div class="warn">🔒 ข้อมูลภายใน สพจ.สงขลา — มีชื่อและเบอร์โทรของผู้ประกอบการ (ข้อมูลส่วนบุคคลตาม PDPA) ใช้เพื่อการทำงานเท่านั้น ห้ามส่งต่อหรือเผยแพร่สาธารณะ</div>
+  <div class="filters" id="filters">
+    <select id="f-d" aria-label="อำเภอ"></select>
+    <select id="f-c" aria-label="ประเภท"></select>
+    <select id="f-g" aria-label="เกรด"></select>
+    <input id="f-q" type="search" placeholder="🔍 ค้นหา ชื่อผลิตภัณฑ์ / กลุ่ม / ตำบล / ภูมิปัญญา">
+  </div>
+  <div class="chips" id="active"></div>
+  <section id="v-ov"></section>
+  <section id="v-mp" hidden></section>
+  <section id="v-pr" hidden></section>
+  <section id="v-gr" hidden></section>
+  <section id="v-sc" hidden></section>
+</main>
+<footer id="foot"></footer>
+<dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
+
+<script>
+/* แผนที่ 16 อำเภอ จังหวัดสงขลา — สร้างด้วย tools/build-map.js (อย่าแก้ด้วยมือ) */
+var HK_MAP = {"w":360,"h":569,"src":"geoBoundaries (Royal Thai Survey Department, OCHA ROAP) CC BY 3.0 IGO","districts":{"บางกล่ำ":{"d":"M85.1 310.6L88.5 312.2L89.2 311.8L92.9 311.9L94.2 314.5L95.6 314.8L96.6 315.7L99.5 314.3L102.4 315.4L102.1 312.7L102.7 313.7L103.7 313.4L104.4 314.1L106.1 314.1L108.8 315.6L109.2 318.7L110.4 320.0L117.2 321.6L118.8 320.8L116.8 326.7L118.2 326.9L118.7 326.5L118.3 326.2L119.2 326.1L119.3 326.5L120.8 326.9L121.6 325.2L123.0 325.1L122.8 324.6L124.4 323.9L125.6 324.1L127.0 322.5L128.3 322.3L132.5 318.7L133.2 318.7L133.6 319.3L134.9 318.2L135.7 318.4L136.3 317.0L135.6 316.1L136.4 314.6L131.8 312.3L133.6 306.7L130.5 304.4L130.6 303.2L138.1 303.4L138.6 301.6L140.4 300.9L141.4 299.2L142.3 298.8L143.1 299.5L143.6 298.3L145.8 298.3L146.4 297.9L145.6 296.8L144.5 296.6L145.0 295.3L144.0 294.4L144.2 292.7L143.0 292.0L143.3 290.2L142.2 289.4L141.3 286.8L139.6 287.0L138.5 285.9L138.0 281.9L136.8 279.1L136.2 270.0L139.7 259.6L135.9 266.0L134.3 272.8L131.9 273.6L131.1 274.4L130.9 275.4L131.8 275.9L130.6 277.6L131.3 278.4L130.1 278.5L129.9 279.4L129.6 278.5L128.4 277.8L128.6 280.3L126.6 282.2L124.4 283.3L122.3 286.2L122.5 288.6L120.9 290.7L120.7 292.9L120.1 293.6L118.2 294.7L115.0 294.1L112.9 294.5L107.6 297.4L102.0 298.8L100.4 297.6L97.9 297.4L96.7 295.7L95.7 295.3L95.1 293.9L94.3 294.4L94.1 296.0L93.2 295.6L91.2 296.1L91.3 297.4L90.6 297.5L90.8 298.4L89.9 299.0L90.4 303.4L87.1 304.1L86.8 305.4L85.4 306.1L84.9 307.0Z","x":119,"y":302.4},"จะนะ":{"d":"M264.2 340.9L259.6 340.1L253.2 336.8L247.4 332.6L240.8 326.6L230.7 314.7L223.4 304.8L220.3 299.6L217.6 297.4L212.2 289.2L209.4 291.2L208.5 292.8L210.7 298.2L211.5 301.9L211.3 303.1L212.8 305.8L212.2 306.4L207.1 306.1L207.1 307.5L205.9 305.9L204.1 306.1L201.7 307.2L201.5 311.9L199.8 312.8L200.4 315.7L199.2 317.1L197.3 317.8L197.4 318.7L195.9 320.7L196.1 322.7L195.4 323.5L196.8 329.9L195.2 331.8L193.3 332.7L192.6 333.9L190.4 334.9L189.5 337.5L189.9 338.7L189.4 341.2L188.8 342.2L190.3 344.7L190.0 346.4L190.7 348.0L193.8 349.9L192.1 350.9L190.6 350.8L186.9 355.0L185.8 358.3L184.6 359.1L184.6 362.9L184.2 363.2L184.8 363.9L184.7 365.1L183.7 365.6L183.9 366.5L183.2 367.9L183.5 369.0L182.1 370.6L183.1 372.7L182.7 375.0L183.1 376.4L181.8 386.3L184.7 387.8L185.4 389.1L185.2 390.6L186.0 392.9L185.6 395.1L189.9 397.8L191.2 397.4L191.0 396.3L193.3 396.4L195.0 395.2L198.6 395.0L200.7 393.7L205.7 394.3L208.2 395.5L211.7 396.1L215.0 397.7L214.9 400.4L215.5 401.1L216.9 401.3L218.4 403.0L219.3 400.2L220.6 400.4L221.5 399.4L223.1 400.6L224.2 399.3L225.4 399.8L227.0 399.1L227.0 399.9L225.9 400.9L227.1 401.4L227.1 401.9L228.0 401.1L229.5 404.3L232.2 405.1L232.7 404.4L236.2 403.9L236.7 407.7L237.9 409.6L239.4 409.2L243.0 411.4L244.4 411.2L247.7 414.0L248.0 411.9L249.2 412.5L250.6 412.1L251.3 412.8L251.2 414.4L251.9 415.1L252.9 414.9L253.7 412.3L255.0 410.8L253.9 408.9L254.0 407.8L254.8 407.1L254.3 406.1L256.0 405.2L256.1 403.8L259.4 402.6L259.8 401.1L258.5 399.5L259.8 398.8L260.7 397.2L260.0 394.7L260.9 394.2L261.2 392.8L262.4 391.3L262.2 389.6L263.2 389.3L263.4 388.5L261.9 387.5L261.8 386.4L260.8 385.5L261.2 384.3L260.6 382.0L255.8 380.5L253.6 377.4L253.5 371.6L254.4 368.9L253.2 363.0L255.0 360.1L256.7 360.7L258.4 358.2L258.9 358.7L258.6 357.7L259.3 356.3L258.7 355.4L260.5 353.5L260.1 352.4L261.0 349.3L259.5 347.2L258.4 347.2L258.2 344.5L256.4 342.1L257.8 341.1L259.3 342.2L261.2 342.3L261.5 342.8L260.9 344.0L262.1 344.7L264.4 342.4L264.7 341.5Z","x":222.4,"y":359.5},"หาดใหญ่":{"d":"M85.1 310.6L84.2 313.1L81.5 313.3L79.3 316.0L76.3 316.5L74.9 318.7L72.4 318.8L71.5 317.8L70.6 318.1L69.9 319.5L68.5 320.1L67.9 319.0L66.4 320.6L64.9 321.1L64.0 322.5L63.9 322.0L63.5 322.6L62.3 322.4L62.4 324.2L61.7 324.2L60.4 325.7L54.7 327.3L51.6 329.6L50.1 329.9L49.6 331.3L48.7 331.4L48.0 332.4L47.1 335.4L48.0 336.5L46.7 342.4L50.6 350.5L53.0 352.1L54.8 352.5L54.6 353.5L53.5 354.0L52.5 355.9L52.3 360.2L52.9 362.8L53.8 363.0L54.3 364.5L56.2 365.8L56.2 368.5L56.9 368.9L55.9 369.6L54.9 372.0L53.6 373.5L53.5 377.4L60.6 375.7L62.9 373.7L64.7 374.4L66.4 376.5L67.1 375.3L67.4 372.7L69.3 372.5L69.8 371.9L70.1 372.4L70.1 371.4L71.5 371.3L70.9 370.0L75.0 363.6L76.9 363.6L78.7 361.2L80.1 362.2L81.1 362.0L81.5 361.1L84.1 359.8L84.9 358.9L85.8 359.6L89.6 359.9L90.7 358.7L92.8 354.2L94.9 353.9L95.6 353.0L95.6 351.6L98.2 350.5L98.7 349.3L105.1 348.6L106.5 347.9L109.2 348.2L109.1 347.1L115.8 346.2L115.8 345.7L117.5 345.7L119.1 344.8L119.7 345.7L123.5 345.2L123.7 347.0L125.7 347.6L128.2 346.0L129.7 346.1L132.0 345.0L132.5 346.0L132.0 346.5L132.1 348.4L132.8 348.8L134.3 348.0L135.0 354.0L137.3 356.2L137.3 357.2L137.7 356.9L138.0 357.3L137.0 358.6L137.9 358.6L138.7 361.3L137.7 362.2L138.2 362.5L137.5 362.7L137.4 363.6L138.6 364.9L138.2 365.7L139.1 365.9L137.7 367.9L138.1 371.9L138.9 372.6L139.5 371.8L140.2 372.7L141.8 372.7L141.6 373.3L141.2 373.1L140.1 374.2L140.9 375.6L140.3 375.9L140.7 376.1L140.3 376.2L140.6 376.7L140.3 378.2L138.3 378.4L138.2 380.0L135.2 380.6L138.8 381.4L139.7 382.8L138.7 383.7L138.7 384.4L140.4 386.1L141.2 386.3L140.7 386.7L141.0 387.6L142.1 387.9L143.0 389.6L143.0 388.5L146.8 388.7L147.0 389.5L159.5 389.6L165.2 392.1L167.5 395.0L168.5 395.2L170.0 394.1L172.3 394.7L175.6 397.5L180.7 397.6L182.1 395.5L182.0 394.3L185.6 394.2L186.0 392.9L185.2 390.6L185.4 389.1L184.7 387.8L181.8 386.3L183.1 376.4L182.7 375.0L183.1 372.7L182.1 370.6L183.5 369.0L183.2 367.9L183.9 366.5L183.7 365.6L184.7 365.1L184.8 363.9L184.2 363.2L181.7 363.7L180.6 366.4L178.1 364.2L177.4 364.8L177.4 365.9L176.0 366.9L169.9 366.7L169.4 367.2L164.7 367.7L165.1 365.7L166.7 364.4L166.5 362.8L162.8 361.1L163.0 360.2L160.2 356.0L159.6 353.6L160.2 352.1L160.4 349.1L159.7 348.0L159.3 343.2L156.8 343.2L154.8 342.3L154.8 340.7L156.3 339.0L156.0 338.0L153.9 337.3L153.7 335.5L155.0 332.7L156.5 331.6L156.9 330.4L159.3 328.2L160.0 326.7L160.7 329.3L162.4 331.3L163.7 330.9L164.6 332.8L165.7 332.8L166.4 333.6L166.8 332.6L166.3 331.8L165.8 328.3L166.5 327.3L168.7 326.0L168.9 323.8L171.0 324.1L173.0 323.1L172.5 322.2L172.5 320.9L174.3 319.7L176.2 320.2L178.5 319.7L180.3 320.6L180.7 319.4L183.0 318.6L187.1 315.6L187.7 312.8L189.3 311.2L189.7 310.0L188.9 307.7L185.5 308.6L185.4 307.2L184.3 307.2L182.8 306.1L182.7 304.6L180.1 304.8L179.4 303.1L178.6 303.2L178.4 301.2L176.7 301.2L175.5 300.3L174.1 286.9L172.6 286.1L172.0 284.1L172.2 281.7L171.2 280.7L172.5 279.7L172.2 277.3L174.0 276.1L173.9 275.4L172.3 275.0L173.2 273.1L171.5 272.1L165.5 274.6L163.2 274.7L161.0 274.1L139.7 259.6L136.2 270.0L136.8 279.1L138.0 281.9L138.5 285.9L139.6 287.0L141.3 286.8L142.2 289.4L143.3 290.2L143.0 292.0L144.2 292.7L144.0 294.4L145.0 295.3L144.5 296.6L145.6 296.8L146.4 297.9L143.6 298.3L143.1 299.5L142.3 298.8L141.4 299.2L140.4 300.9L138.6 301.6L138.1 303.4L130.6 303.2L130.5 304.4L133.6 306.7L131.8 312.3L136.4 314.6L135.6 316.1L136.3 317.0L135.7 318.4L134.9 318.2L133.6 319.3L133.2 318.7L132.5 318.7L128.3 322.3L127.0 322.5L125.6 324.1L124.4 323.9L122.8 324.6L123.0 325.1L121.6 325.2L120.8 326.9L119.3 326.5L119.2 326.1L118.3 326.2L118.7 326.5L118.2 326.9L116.8 326.7L118.8 320.8L117.2 321.6L110.4 320.0L109.2 318.7L108.8 315.6L106.1 314.1L104.4 314.1L103.7 313.4L102.7 313.7L102.1 312.7L102.4 315.4L99.5 314.3L96.6 315.7L95.6 314.8L94.2 314.5L92.9 311.9L89.2 311.8L88.5 312.2Z","x":126.8,"y":334.3},"คลองหอยโข่ง":{"d":"M53.5 377.4L53.4 378.3L51.9 378.9L53.3 381.9L54.2 382.3L56.0 385.0L59.1 387.3L59.7 389.3L59.6 392.1L60.3 393.2L62.0 393.5L61.4 394.0L62.4 394.4L62.1 395.2L62.7 395.6L62.1 396.4L62.5 397.8L63.6 397.8L65.1 398.7L65.3 398.1L66.8 398.6L70.5 401.1L70.5 400.2L71.4 400.1L72.4 398.6L73.6 399.9L76.0 399.1L75.9 398.3L76.7 397.8L81.4 398.3L82.8 396.8L85.4 397.9L86.8 397.3L86.4 396.8L87.1 395.9L88.8 396.4L89.7 397.5L91.0 397.3L91.6 396.8L91.3 396.3L94.4 397.6L95.8 396.7L96.0 397.5L96.7 397.5L96.5 398.2L97.2 399.1L98.7 399.4L98.2 399.7L98.6 400.1L99.6 399.8L100.2 400.5L102.3 400.0L103.0 399.1L102.9 396.0L103.8 394.4L103.8 393.1L103.0 392.6L103.8 390.1L107.3 390.0L108.1 388.8L108.2 387.4L111.6 387.2L112.2 385.2L113.2 384.8L113.5 383.5L115.9 384.4L116.8 386.2L117.5 386.1L118.9 384.6L119.1 381.4L120.2 380.2L120.5 378.2L121.2 377.6L123.2 377.3L127.4 380.6L132.0 378.8L134.5 381.0L135.6 381.0L135.2 380.6L135.5 380.3L138.2 380.0L138.3 378.4L140.3 378.2L140.6 376.7L140.3 376.2L140.7 376.1L140.3 375.9L140.9 375.6L140.7 375.0L140.2 375.0L140.5 374.3L140.1 374.2L141.2 373.1L141.6 373.3L141.8 372.7L140.2 372.7L139.5 371.8L138.9 372.6L138.1 371.9L137.7 367.9L139.1 365.9L138.2 365.7L138.6 364.9L137.4 363.6L137.5 362.7L138.2 362.5L137.7 362.2L138.7 361.3L137.9 358.6L137.0 358.6L138.0 357.3L137.7 356.9L137.3 357.2L137.3 356.2L135.0 354.0L134.3 348.0L132.8 348.8L132.1 348.4L132.0 346.5L132.5 346.0L132.0 345.0L129.7 346.1L128.2 346.0L125.7 347.6L123.7 347.0L123.5 345.2L119.7 345.7L119.1 344.8L117.5 345.7L115.8 345.7L115.8 346.2L109.1 347.1L109.2 348.2L106.5 347.9L105.1 348.6L98.7 349.3L98.2 350.5L95.6 351.6L95.6 353.0L94.9 353.9L92.8 354.2L90.7 358.7L89.6 359.9L85.8 359.6L84.9 358.9L84.1 359.8L81.5 361.1L81.1 362.0L80.1 362.2L78.7 361.2L76.9 363.6L75.0 363.6L70.9 370.0L71.5 371.3L70.1 371.4L70.1 372.4L69.8 371.9L69.3 372.5L67.4 372.7L67.1 375.3L66.4 376.5L64.7 374.4L62.9 373.7L60.6 375.7Z","x":99.3,"y":373.2},"ควนเนียง":{"d":"M139.7 259.6L131.9 237.8L129.6 236.9L126.6 234.0L121.3 232.6L118.6 233.5L116.7 231.3L114.3 229.9L112.9 228.4L112.6 227.0L113.2 224.3L111.3 221.0L111.4 217.5L111.0 216.1L110.4 216.2L109.7 217.1L109.4 219.1L105.5 219.7L103.8 221.2L103.7 223.6L105.2 227.3L104.6 228.2L100.7 228.4L99.6 229.7L98.4 229.2L97.6 234.3L98.3 237.6L98.1 238.5L95.5 240.2L96.0 241.5L89.8 244.3L97.9 252.4L96.5 256.1L97.6 257.5L97.4 258.6L96.9 259.4L94.9 260.2L94.6 263.1L93.9 263.8L94.3 265.7L93.4 267.9L94.0 272.9L92.6 275.6L93.6 274.7L94.1 276.3L95.1 276.2L95.7 277.0L97.2 276.9L97.6 277.5L96.7 278.8L97.1 279.6L98.5 279.4L98.3 280.0L99.6 280.8L100.9 279.8L101.3 281.4L100.1 283.9L97.6 284.8L97.2 288.0L95.7 288.7L96.1 292.2L95.1 293.9L95.7 295.3L96.7 295.7L97.9 297.4L100.4 297.6L102.0 298.8L107.6 297.4L112.9 294.5L115.0 294.1L118.2 294.7L120.7 292.9L120.9 290.7L122.5 288.6L122.3 286.2L124.4 283.3L126.6 282.2L128.6 280.3L128.4 277.8L129.6 278.5L129.9 279.4L130.1 278.5L131.3 278.4L130.6 277.6L131.8 275.9L130.9 275.4L131.1 274.4L131.9 273.6L134.3 272.8L135.9 266.0Z","x":113.5,"y":260.3},"กระแสสินธุ์":{"d":"M74.9 152.8L82.7 153.2L87.2 149.9L103.2 142.0L105.1 126.7L104.1 120.8L105.3 120.2L105.6 118.7L105.2 113.7L107.6 113.5L107.6 110.8L106.3 106.5L105.2 106.5L104.6 102.9L105.2 102.5L104.2 98.2L103.0 98.3L101.2 94.2L102.8 93.8L102.1 91.6L103.6 91.3L103.3 90.1L104.8 89.7L101.2 85.4L100.9 81.3L98.9 76.4L56.7 84.1L62.6 138.2L70.6 152.7Z","x":82.2,"y":113.8},"เมืองสงขลา":{"d":"M212.2 289.2L194.7 261.3L193.3 261.5L191.9 260.1L185.8 249.8L183.7 250.2L182.8 249.7L181.4 247.3L180.5 244.2L179.0 245.8L179.1 246.7L178.5 247.2L181.8 257.1L180.6 261.3L177.5 265.9L168.8 259.0L139.7 259.6L161.0 274.1L163.2 274.7L165.5 274.6L171.5 272.1L173.2 273.1L172.3 275.0L173.9 275.4L174.0 276.1L172.2 277.3L172.5 279.7L171.2 280.7L172.2 281.7L172.0 284.1L172.6 286.1L174.1 286.9L175.5 300.3L176.7 301.2L178.4 301.2L178.6 303.2L179.4 303.1L180.1 304.8L182.7 304.6L182.8 306.1L184.3 307.2L185.4 307.2L185.5 308.6L188.9 307.7L189.7 310.0L189.3 311.2L187.7 312.8L187.1 315.6L188.3 316.7L190.4 317.2L190.4 318.9L193.2 319.0L194.9 317.8L199.2 317.1L200.4 315.7L199.8 312.8L201.5 311.9L201.7 307.2L204.1 306.1L205.9 305.9L207.1 307.5L207.1 306.1L212.2 306.4L212.8 305.8L211.3 303.1L211.5 301.9L210.7 298.2L208.5 292.8L209.4 291.2Z","x":185.7,"y":282.5},"นาหม่อม":{"d":"M197.3 317.8L194.9 317.8L193.2 319.0L190.4 318.9L190.4 317.2L188.3 316.7L187.1 315.6L183.0 318.6L180.7 319.4L180.3 320.6L178.5 319.7L176.2 320.2L174.3 319.7L172.5 320.9L172.5 322.2L173.0 323.1L171.0 324.1L168.9 323.8L168.7 326.0L166.5 327.3L165.8 328.3L166.3 331.8L166.8 332.6L166.4 333.6L165.7 332.8L164.6 332.8L163.7 330.9L162.4 331.3L160.7 329.3L160.0 326.7L159.3 328.2L156.9 330.4L156.5 331.6L155.0 332.7L153.7 335.5L153.9 337.3L156.0 338.0L156.3 339.0L154.8 340.7L154.8 342.3L156.8 343.2L159.3 343.2L159.7 348.0L160.4 349.1L160.2 352.1L159.6 353.6L160.2 356.0L163.0 360.2L162.8 361.1L166.5 362.8L166.7 364.4L165.1 365.7L164.7 367.7L169.4 367.2L169.9 366.7L176.0 366.9L177.4 365.9L177.4 364.8L178.1 364.2L180.6 366.4L181.7 363.7L184.6 362.9L184.6 359.1L185.8 358.3L186.9 355.0L190.6 350.8L192.1 350.9L193.8 349.9L190.7 348.0L190.0 346.4L190.3 344.7L188.8 342.2L189.4 341.2L189.9 338.7L189.5 337.5L190.4 334.9L192.6 333.9L193.3 332.7L195.2 331.8L196.8 329.9L195.4 323.5L196.1 322.7L195.9 320.7L197.4 318.7Z","x":176,"y":341.2},"นาทวี":{"d":"M185.6 394.2L182.0 394.3L182.1 395.5L180.7 397.6L180.7 399.0L179.8 400.1L179.5 401.5L176.7 402.6L175.2 406.7L173.4 407.2L173.3 407.7L171.4 407.8L171.4 409.9L170.6 410.4L170.2 413.1L171.0 413.8L171.2 415.4L168.1 419.3L169.4 419.8L170.9 421.6L173.5 422.3L173.3 423.8L171.0 427.2L171.0 428.6L174.1 431.3L173.7 433.1L174.3 435.0L174.9 436.3L176.3 437.1L177.0 439.8L175.6 442.1L175.3 444.7L176.7 450.9L177.4 451.9L177.4 453.2L176.3 455.4L177.2 458.0L175.0 461.5L176.3 463.6L174.9 464.1L174.6 466.4L176.1 468.7L177.0 472.6L179.1 473.8L179.9 475.4L182.4 475.8L184.6 474.7L184.8 480.0L186.7 482.0L186.3 484.2L188.1 485.2L187.8 487.2L189.7 488.8L189.9 490.6L191.1 491.6L189.5 493.8L190.7 495.0L190.3 496.7L190.8 497.3L189.5 499.0L190.4 502.8L190.0 507.2L191.6 508.5L191.9 510.0L193.1 510.8L195.8 511.4L202.7 511.2L202.6 512.9L201.5 514.3L202.6 514.6L202.7 515.2L204.0 515.3L204.6 516.5L205.1 516.5L208.2 513.8L215.8 512.8L216.0 510.7L216.6 509.9L216.2 509.3L216.7 508.7L220.2 508.5L220.5 506.9L224.4 507.0L225.4 503.1L227.9 501.4L228.1 500.1L229.1 498.5L231.2 498.4L231.7 497.4L231.4 496.6L231.9 496.1L231.6 495.1L232.5 495.0L232.9 493.5L234.3 493.3L235.0 494.4L238.0 492.0L237.8 486.3L238.5 485.0L238.4 483.9L241.8 482.5L240.8 481.9L240.6 481.0L238.4 480.4L241.3 478.0L242.3 477.8L243.9 476.1L245.7 476.2L246.5 476.8L247.7 476.2L248.8 475.0L248.7 472.8L249.6 471.1L249.3 470.3L250.7 470.0L252.0 470.9L252.6 469.6L251.5 465.0L247.1 463.6L247.2 461.1L243.9 457.2L245.0 454.0L244.7 451.8L248.1 449.3L251.3 451.3L252.2 452.7L254.1 452.6L254.6 452.1L253.8 450.9L254.2 449.8L255.0 449.2L258.1 448.7L259.2 446.1L258.9 445.0L257.3 443.5L257.3 442.2L260.9 440.6L261.6 438.5L261.3 437.1L259.9 435.2L264.0 430.3L262.0 427.1L266.2 422.4L265.2 421.5L263.6 421.5L260.6 418.8L259.1 418.4L257.7 415.2L255.4 413.0L255.0 410.8L253.7 412.3L252.9 414.9L251.9 415.1L251.2 414.4L251.3 412.8L250.6 412.1L249.2 412.5L248.0 411.9L247.7 414.0L244.4 411.2L243.0 411.4L239.4 409.2L237.9 409.6L236.7 407.7L236.2 403.9L232.7 404.4L232.2 405.1L229.5 404.3L228.0 401.1L227.1 401.9L227.1 401.4L225.9 400.9L227.0 399.9L227.0 399.1L225.4 399.8L224.2 399.3L223.1 400.6L221.5 399.4L220.6 400.4L219.3 400.2L218.4 403.0L216.9 401.3L215.5 401.1L214.9 400.4L215.0 397.7L211.7 396.1L208.2 395.5L205.7 394.3L200.7 393.7L198.6 395.0L195.0 395.2L193.3 396.4L191.0 396.3L191.2 397.4L189.9 397.8L185.6 395.1Z","x":213.1,"y":448.3},"ระโนด":{"d":"M42.1 21.6L50.1 55.7L51.1 56.6L50.7 56.9L52.7 64.6L55.6 72.7L56.7 84.1L98.9 76.4L100.9 81.3L101.2 85.4L104.8 89.7L103.3 90.1L103.6 91.3L102.1 91.6L102.8 93.8L101.2 94.2L103.0 98.3L104.2 98.2L105.2 102.5L104.6 102.9L105.2 106.5L106.3 106.5L107.6 110.8L107.4 112.2L117.9 109.3L118.1 110.1L121.1 109.4L105.3 44.4L96.6 2.5L96.1 2.7L95.9 1.1L93.2 0.0L91.5 0.8L88.2 0.9L86.5 5.5L86.9 8.7L82.2 7.9L77.2 8.8L72.4 8.4L72.6 11.8L69.0 12.7L69.2 14.0L67.1 14.7L67.2 15.4L64.7 15.7L63.9 16.9L64.2 18.1L61.9 18.7L62.0 19.3Z","x":81.6,"y":50.8},"รัตภูมิ":{"d":"M95.1 293.9L96.1 292.2L95.7 288.7L97.2 288.0L97.6 284.8L100.1 283.9L101.3 281.4L100.9 279.8L99.6 280.8L98.3 280.0L98.5 279.4L97.1 279.6L96.7 278.8L97.6 277.5L97.2 276.9L95.7 277.0L95.1 276.2L94.1 276.3L93.6 274.7L92.6 275.6L94.0 272.9L93.4 267.9L94.3 265.7L93.9 263.8L94.6 263.1L94.9 260.2L96.9 259.4L97.4 258.6L97.6 257.5L96.5 256.1L97.9 252.4L89.8 244.3L89.0 245.0L88.2 248.1L85.7 252.2L81.7 251.2L77.2 251.4L75.1 252.5L74.3 252.4L73.6 253.8L70.9 254.7L69.6 256.2L67.0 255.4L64.0 257.8L62.2 257.9L61.0 257.2L58.6 257.8L58.0 257.3L55.2 258.7L54.2 260.0L52.8 259.7L52.0 260.8L50.3 260.5L49.1 261.7L48.2 261.2L46.5 261.9L45.5 263.2L44.7 262.8L44.3 263.5L44.1 263.1L42.9 263.4L42.2 264.1L41.3 263.7L41.1 264.5L40.4 264.7L39.6 267.4L38.9 267.2L38.9 268.0L38.2 268.0L38.9 268.9L37.8 269.4L38.1 270.4L36.8 270.6L36.1 271.9L35.4 271.9L34.8 272.9L33.5 271.4L31.9 272.8L31.1 272.3L30.6 272.6L29.8 271.7L28.0 271.6L27.3 270.7L27.2 269.4L25.5 269.3L23.7 267.8L24.1 267.4L23.0 267.3L22.7 266.7L22.3 267.4L20.8 266.6L17.5 267.9L17.3 268.7L15.6 270.5L15.0 270.4L14.3 271.9L10.0 273.7L7.0 273.4L4.8 276.4L2.7 276.8L3.1 277.6L1.9 280.6L2.2 281.5L4.5 283.2L4.5 285.6L0.9 287.1L0.0 291.4L1.0 293.0L1.9 293.5L1.7 294.6L2.9 297.9L2.3 298.1L2.0 299.6L3.1 300.8L3.1 304.5L6.6 307.0L6.5 307.9L5.6 308.4L5.7 309.1L7.9 309.0L8.4 309.9L7.0 312.7L5.5 313.3L4.5 312.7L3.8 313.4L4.2 315.5L3.0 317.9L4.0 319.8L8.0 322.4L9.8 324.9L9.8 326.0L8.6 328.2L9.1 331.1L8.4 336.9L13.8 336.3L15.4 339.1L16.2 341.9L17.6 341.9L18.3 343.1L19.8 343.9L22.4 346.3L23.0 350.5L28.5 351.1L29.8 350.1L31.4 350.1L35.2 352.1L37.3 354.0L38.2 353.8L38.8 354.7L40.8 354.1L42.1 354.7L42.9 354.2L45.0 354.5L49.4 356.2L50.1 359.0L52.3 360.2L52.5 355.9L53.5 354.0L54.6 353.5L54.8 352.5L53.0 352.1L50.6 350.5L46.7 342.4L48.0 336.5L47.1 335.4L48.0 332.4L48.7 331.4L49.6 331.3L50.1 329.9L51.6 329.6L54.7 327.3L60.4 325.7L61.7 324.2L62.4 324.2L62.3 322.4L63.5 322.6L63.9 322.0L64.0 322.5L64.9 321.1L66.4 320.6L67.9 319.0L68.5 320.1L69.9 319.5L70.6 318.1L71.5 317.8L72.4 318.8L74.9 318.7L76.3 316.5L79.3 316.0L81.5 313.3L84.2 313.1L85.1 310.6L84.9 307.0L85.4 306.1L86.8 305.4L87.1 304.1L90.4 303.4L89.9 299.0L90.8 298.4L90.6 297.5L91.3 297.4L91.2 296.1L93.2 295.6L94.1 296.0L94.3 294.4Z","x":48.1,"y":297.9},"สะบ้าย้อย":{"d":"M335.8 501.8L338.7 501.8L339.3 501.3L339.4 500.0L338.3 499.3L338.6 495.5L338.1 493.7L336.8 491.8L336.0 491.6L337.2 489.3L339.2 488.2L338.8 482.5L344.7 482.4L347.7 481.7L349.0 479.0L351.6 478.0L352.7 472.5L353.8 471.5L353.1 464.3L353.8 462.0L355.4 460.9L354.9 459.5L355.2 457.1L357.3 455.5L360.0 452.2L358.6 449.4L354.8 447.8L352.0 447.4L349.4 447.9L348.4 447.0L347.6 447.1L345.2 443.1L340.7 440.5L342.8 437.6L343.5 435.6L340.8 434.5L335.6 430.3L329.8 429.6L326.6 430.4L322.8 429.6L322.0 429.1L322.4 428.2L321.7 427.9L315.8 428.4L314.3 427.6L314.6 427.2L314.2 426.6L313.7 426.5L313.6 427.1L313.4 426.5L314.2 425.8L313.5 424.5L312.2 424.8L312.2 423.9L311.7 425.3L311.1 424.2L310.5 425.1L309.7 424.8L308.9 425.1L309.1 425.8L308.5 425.6L308.4 426.7L309.0 427.0L308.3 427.3L309.0 427.4L309.1 428.4L309.7 428.8L309.0 430.1L307.7 430.6L308.2 431.2L307.6 434.3L308.6 436.8L306.9 437.7L306.6 438.7L305.6 439.0L302.0 442.5L300.2 442.7L299.0 441.5L296.8 441.6L295.7 443.7L297.1 447.1L295.7 447.5L294.6 450.1L292.1 449.3L291.1 449.5L290.2 450.4L289.1 449.9L287.9 450.2L285.0 447.5L282.8 446.6L281.9 447.8L281.2 451.0L280.1 451.2L279.3 450.3L279.4 449.6L278.5 449.1L279.6 447.7L277.9 446.2L278.8 444.9L278.2 441.7L276.9 440.4L275.7 440.0L274.3 440.1L273.7 440.8L271.8 441.4L269.6 441.1L267.2 442.4L266.3 441.5L265.3 441.6L265.0 440.9L261.9 442.3L261.8 443.1L259.7 446.1L259.2 446.1L258.1 448.7L255.0 449.2L254.2 449.8L253.8 450.9L254.6 452.1L254.1 452.6L252.2 452.7L251.3 451.3L248.1 449.3L244.7 451.8L245.0 454.0L243.9 457.2L247.2 461.1L247.1 463.6L251.5 465.0L252.6 469.6L252.0 470.9L250.7 470.0L249.3 470.3L249.6 471.1L248.7 472.8L248.8 475.0L246.5 476.8L245.7 476.2L243.9 476.1L242.3 477.8L241.3 478.0L238.4 480.4L240.6 481.0L240.8 481.9L241.8 482.5L238.4 483.9L238.5 485.0L237.8 486.3L238.0 492.0L235.0 494.4L236.0 497.1L234.5 500.4L235.7 502.4L236.0 507.0L239.1 511.2L240.8 511.9L241.3 511.5L244.3 512.2L245.6 511.6L247.3 509.5L249.1 511.6L249.1 512.4L250.8 512.5L252.4 514.6L257.6 516.1L258.9 516.0L259.5 516.7L259.8 518.9L260.5 519.7L260.4 521.5L261.1 522.1L260.9 523.3L262.6 525.6L263.7 529.6L262.7 531.1L263.6 537.9L262.5 540.4L262.8 541.3L262.4 542.3L263.0 543.4L262.7 546.2L264.9 548.0L265.2 549.4L267.3 552.0L269.2 556.4L269.1 558.1L272.2 560.9L272.1 562.5L270.7 562.8L269.6 563.7L269.5 565.8L272.5 569.4L275.0 568.2L276.7 568.2L277.7 566.8L278.2 567.7L279.6 568.1L282.2 567.2L282.7 567.8L284.2 567.2L285.7 567.5L286.5 566.2L288.9 564.7L293.9 564.7L293.4 564.0L294.5 563.7L294.0 562.1L294.9 562.1L295.6 559.7L297.7 558.8L297.9 559.5L298.9 559.5L300.0 558.6L299.8 558.2L298.7 558.3L298.1 557.3L298.2 556.7L299.7 557.1L299.7 556.2L298.4 556.0L299.7 555.1L298.3 553.3L298.8 552.1L297.4 552.1L296.6 550.5L296.7 549.2L297.5 548.9L296.7 548.2L296.6 547.1L298.7 547.2L298.4 545.3L299.1 542.8L298.3 541.6L298.9 541.5L298.8 541.1L297.3 540.0L297.0 538.8L297.5 537.5L296.4 537.2L296.6 535.3L297.4 534.6L296.1 533.8L295.6 531.8L296.0 531.1L296.6 531.2L295.9 528.5L296.5 528.0L296.5 525.1L297.3 523.6L297.3 522.3L300.1 519.0L301.0 516.1L302.0 515.5L302.8 516.6L304.2 516.1L306.5 516.8L307.9 515.8L307.7 513.7L308.1 514.1L308.8 513.7L310.4 513.9L310.7 510.4L311.6 507.9L312.1 507.6L313.3 508.5L314.7 508.0L314.4 505.1L315.6 504.0L315.8 503.1L315.3 502.5L316.1 501.6L318.9 502.3L320.8 502.0L323.6 504.1L331.1 501.1L331.5 501.5L331.4 502.9L332.0 503.1Z","x":293.1,"y":486.8},"สะเดา":{"d":"M135.6 381.0L134.5 381.0L132.0 378.8L127.4 380.6L123.2 377.3L121.2 377.6L120.5 378.2L120.2 380.2L119.1 381.4L118.9 384.6L117.5 386.1L116.8 386.2L115.9 384.4L113.5 383.5L113.2 384.8L112.2 385.2L111.6 387.2L108.2 387.4L108.1 388.8L107.3 390.0L103.8 390.1L103.0 392.6L103.8 393.1L103.8 394.4L102.9 396.0L103.0 399.1L102.3 400.0L100.2 400.5L99.6 399.8L98.6 400.1L98.2 399.7L98.7 399.4L97.2 399.1L96.5 398.2L96.7 397.5L96.0 397.5L95.8 396.7L94.4 397.6L91.3 396.3L91.6 396.8L91.0 397.3L89.7 397.5L88.8 396.4L87.1 395.9L86.4 396.8L86.8 397.3L85.4 397.9L82.8 396.8L81.4 398.3L76.7 397.8L75.9 398.3L76.0 399.1L73.6 399.9L72.4 398.6L71.4 400.1L70.5 400.2L70.5 401.1L66.8 398.6L65.3 398.1L65.1 398.7L63.6 397.8L62.5 397.8L62.1 396.4L62.7 395.6L62.1 395.2L62.4 394.4L61.4 394.0L62.0 393.5L60.3 393.2L59.6 392.1L59.7 389.3L59.1 387.3L56.0 385.0L54.2 382.3L53.3 381.9L51.9 378.9L50.5 379.5L49.4 381.0L48.2 383.9L48.6 388.2L46.9 389.8L46.9 393.4L48.3 394.8L47.4 396.4L47.5 397.5L49.5 399.0L49.7 401.5L54.2 404.1L55.3 407.7L54.5 409.5L52.4 411.0L51.9 414.7L52.2 417.4L51.4 418.6L51.8 420.5L54.7 421.0L55.0 423.3L56.1 424.5L56.1 426.6L58.9 429.0L59.5 430.2L60.6 429.6L62.7 430.5L64.7 430.1L64.8 429.2L65.8 429.3L66.8 428.5L67.2 427.0L68.0 426.5L67.7 425.0L68.5 424.6L69.1 425.0L69.4 423.9L70.9 425.3L71.7 428.1L72.2 428.2L73.7 426.7L75.3 426.2L75.7 425.5L78.7 424.7L79.3 425.1L80.5 424.2L81.8 425.2L82.3 426.2L81.0 428.1L80.8 431.0L82.3 434.8L83.4 435.5L84.5 434.6L85.1 435.0L86.1 438.6L87.1 439.3L88.4 439.4L89.5 438.9L90.6 440.1L92.7 439.7L93.5 440.3L92.3 442.7L90.8 443.7L91.7 445.3L91.5 447.8L90.0 448.5L89.6 449.7L89.8 450.3L91.3 450.0L92.3 452.8L92.0 453.4L93.0 455.0L89.8 457.7L88.0 457.9L87.5 458.6L86.1 458.5L85.9 460.5L86.5 460.3L88.3 461.2L89.5 460.9L91.1 465.2L92.7 466.2L92.8 467.3L93.9 467.8L95.9 467.5L96.6 468.1L96.4 468.5L98.3 469.1L98.2 470.6L99.6 472.3L100.6 471.7L101.8 471.7L102.6 473.5L102.4 475.6L103.1 475.7L103.5 476.6L104.7 477.2L104.1 478.2L104.6 480.2L106.2 481.6L106.9 483.2L107.7 483.4L109.2 481.3L112.2 482.5L113.0 483.7L113.8 483.5L114.4 484.8L117.5 485.2L119.1 484.3L119.4 486.6L121.2 486.9L122.2 489.0L123.9 488.8L124.4 490.3L126.3 490.8L128.1 489.0L128.9 488.7L129.6 489.1L131.9 487.5L136.8 487.6L137.8 485.9L138.9 486.1L139.8 488.2L141.4 488.3L141.5 489.4L142.5 489.8L144.8 488.6L148.1 488.8L148.8 487.8L151.0 489.0L151.2 490.2L150.0 491.2L150.5 493.8L152.5 495.5L153.2 496.9L154.3 497.2L155.4 496.6L156.1 498.3L157.9 499.0L159.1 500.6L160.8 500.0L161.3 500.9L163.6 500.2L165.3 501.2L167.2 499.8L169.2 502.0L170.7 499.7L174.0 498.1L175.1 500.0L176.9 501.1L177.7 502.8L181.7 504.4L183.3 503.9L184.8 504.4L186.6 505.5L187.9 507.6L188.6 506.4L189.7 506.4L190.4 502.8L189.5 499.0L190.8 497.3L190.3 496.7L190.7 495.0L189.5 493.8L191.1 491.6L189.9 490.6L189.7 488.8L187.8 487.2L188.1 485.2L186.3 484.2L186.7 482.0L184.8 480.0L184.6 474.7L182.4 475.8L179.9 475.4L179.1 473.8L177.0 472.6L176.1 468.7L174.6 466.4L174.9 464.1L176.3 463.6L175.0 461.5L177.2 458.0L176.3 455.4L177.4 453.2L177.4 451.9L176.7 450.9L175.3 444.7L175.6 442.1L177.0 439.8L176.3 437.1L174.9 436.3L174.3 435.0L173.7 433.1L174.1 431.3L171.0 428.6L171.0 427.2L173.3 423.8L173.5 422.3L170.9 421.6L169.4 419.8L168.1 419.3L171.2 415.4L171.0 413.8L170.2 413.1L170.6 410.4L171.4 409.9L171.4 407.8L173.3 407.7L173.4 407.2L175.2 406.7L176.7 402.6L179.5 401.5L179.8 400.1L180.7 399.0L180.7 397.6L175.6 397.5L172.3 394.7L170.0 394.1L168.5 395.2L167.5 395.0L165.2 392.1L159.5 389.6L147.0 389.5L146.8 388.7L143.0 388.5L143.0 389.6L142.1 387.9L141.0 387.6L140.7 386.7L141.2 386.3L140.4 386.1L138.7 384.4L138.7 383.7L139.7 382.8L138.8 381.4L137.3 380.8Z","x":128,"y":436.8},"สทิงพระ":{"d":"M103.2 142.0L113.7 147.5L114.2 152.6L112.4 177.5L113.6 180.4L117.1 184.2L118.0 186.0L118.5 192.3L120.4 199.3L127.0 198.3L129.1 196.7L134.0 195.6L134.7 197.7L146.2 194.3L137.7 171.5L132.2 153.7L121.1 109.4L118.1 110.1L117.9 109.3L115.9 109.7L115.7 110.2L107.4 112.2L107.6 113.5L105.2 113.7L105.6 118.7L105.3 120.2L104.1 120.8L105.1 126.7Z","x":122.4,"y":156.8},"สิงหนคร":{"d":"M139.7 259.6L168.8 259.0L177.5 265.9L180.6 261.3L181.8 257.1L178.5 247.2L177.5 247.4L176.3 246.0L178.3 244.8L176.7 244.7L175.7 245.8L174.8 244.9L174.5 243.5L174.1 243.6L174.9 242.7L174.0 243.1L173.6 242.2L176.5 242.1L178.4 243.6L176.6 242.1L175.0 242.1L172.7 238.2L168.3 234.7L164.6 230.1L160.5 223.6L154.6 213.0L146.2 194.3L134.7 197.7L134.0 195.6L129.1 196.7L127.0 198.3L120.4 199.3L121.7 203.1L122.0 206.9L123.4 210.5L128.2 217.5L127.2 223.0L127.7 226.6L126.7 227.8L122.2 229.5L121.3 232.6L126.6 234.0L129.6 236.9L131.9 237.8Z","x":148.4,"y":231.5},"เทพา":{"d":"M255.0 410.8L255.4 413.0L257.7 415.2L259.1 418.4L260.6 418.8L263.6 421.5L265.2 421.5L266.2 422.4L262.0 427.1L264.0 430.3L259.9 435.2L261.3 437.1L261.6 438.5L260.9 440.6L257.3 442.2L257.3 443.5L258.9 445.0L259.2 446.1L259.7 446.1L261.9 442.3L265.0 440.9L265.3 441.6L266.3 441.5L267.2 442.4L269.6 441.1L271.8 441.4L273.7 440.8L274.3 440.1L276.9 440.4L278.2 441.7L278.8 444.9L277.9 446.2L279.6 447.7L278.5 449.1L279.4 449.6L279.3 450.3L280.1 451.2L281.2 451.0L281.9 447.8L282.8 446.6L285.0 447.5L287.9 450.2L289.1 449.9L290.2 450.4L291.1 449.5L292.1 449.3L294.6 450.1L295.7 447.5L297.1 447.1L295.7 443.7L296.8 441.6L299.0 441.5L300.2 442.7L302.0 442.5L305.6 439.0L306.6 438.7L306.9 437.7L308.6 436.8L307.6 434.3L308.2 431.2L307.7 430.6L309.0 430.1L309.7 428.8L309.1 428.4L309.0 427.4L308.3 427.3L309.0 427.0L308.4 426.7L308.5 425.6L309.1 425.8L308.9 425.1L309.7 424.8L310.5 425.1L311.1 424.2L311.7 425.3L312.2 423.9L312.2 424.8L313.5 424.5L314.2 425.8L313.4 426.5L313.6 427.1L313.7 426.5L314.2 426.6L314.6 427.2L314.3 427.6L315.8 428.4L321.7 427.9L322.4 428.2L322.0 429.1L322.8 429.6L326.6 430.4L329.8 429.6L335.6 430.3L340.8 434.5L343.5 435.6L344.6 435.0L345.8 433.1L345.8 432.3L344.4 431.9L345.4 428.4L344.7 425.9L343.8 425.5L343.6 423.5L338.8 424.4L337.4 425.6L337.5 421.2L335.2 421.6L332.5 420.9L330.7 420.0L329.9 418.9L332.0 417.6L331.8 416.5L332.5 415.8L334.3 414.9L334.9 413.2L335.0 412.1L333.9 411.0L333.4 409.1L335.2 407.3L333.3 404.4L334.1 401.8L333.8 400.4L336.0 399.2L335.8 398.6L337.4 397.4L338.3 394.9L342.6 392.8L339.1 390.3L338.6 389.1L338.7 383.5L341.3 380.8L340.2 379.9L339.3 380.5L338.8 380.0L338.7 378.8L339.6 377.9L338.9 376.9L340.5 377.1L343.7 375.5L345.4 375.6L346.6 373.6L338.0 375.0L331.1 375.0L326.4 374.1L320.2 372.1L313.9 368.8L313.6 369.3L311.5 367.6L305.6 364.7L299.4 360.8L290.1 353.6L272.5 337.5L270.9 338.3L268.7 337.9L266.2 340.8L264.2 340.9L264.7 341.5L264.4 342.4L262.1 344.7L260.9 344.0L261.5 342.8L261.2 342.3L259.3 342.2L257.8 341.1L256.4 342.1L258.2 344.5L258.4 347.2L259.5 347.2L261.0 349.3L260.1 352.4L260.5 353.5L258.7 355.4L259.3 356.3L258.6 357.7L258.9 358.7L258.4 358.2L256.7 360.7L255.0 360.1L253.2 363.0L254.4 368.9L253.5 371.6L253.6 377.4L255.8 380.5L260.6 382.0L261.2 384.3L260.8 385.5L261.8 386.4L261.9 387.5L263.4 388.5L263.2 389.3L262.2 389.6L262.4 391.3L261.2 392.8L260.9 394.2L260.0 394.7L260.7 397.2L259.8 398.8L258.5 399.5L259.8 401.1L259.4 402.6L256.1 403.8L256.0 405.2L254.3 406.1L254.8 407.1L254.0 407.8L253.9 408.9Z","x":293,"y":396.9}}};
+</script>
+
+<script>
+window.HK_API = 'https://script.google.com/macros/s/AKfycbzSwHMndhctRNFIr2gIrahEvCgMmBDvjIj7WvEqvFOWBtFrwcc-BQ1SUk79wgc0MRGC/exec';
+const BOOT = (function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var t = h.get('t') || '';
+  try { if (t) sessionStorage.setItem('hk-t', t); else t = sessionStorage.getItem('hk-t') || ''; } catch (e) { /* โหมดส่วนตัว */ }
+  if (h.get('t')) history.replaceState(null, '', location.pathname + location.search);
+  return { token: /^[a-f0-9]{32}$/.test(t) ? t : '', web: '' };
+})();
+</script>
+<script>
+function otopMain(D){
+const $ = s => document.querySelector(s);
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:0});
+const CAT_IC = {'อาหาร':'🍲','เครื่องดื่ม':'🥤','ผ้าและเครื่องแต่งกาย':'👘','ของใช้/ของตกแต่ง/ของที่ระลึก':'🏺','สมุนไพรที่ไม่ใช่อาหาร':'🌿'};
+const CAT_COL = {'อาหาร':'#e76f51','เครื่องดื่ม':'#2a9d8f','ผ้าและเครื่องแต่งกาย':'#7c3aed','ของใช้/ของตกแต่ง/ของที่ระลึก':'#d4a017','สมุนไพรที่ไม่ใช่อาหาร':'#16a34a'};
+const GRADES = ['A','B','C','D'];
+const P = D.products, G = D.groups.filter(g=>!g.ext);
+const GBY = Object.fromEntries(D.groups.map(g=>[g.k,g]));
+const PK = Object.fromEntries(P.map(p=>[p.k,p]));
+const PBY = {}; P.forEach(p=>{ if(p.gk) (PBY[p.gk]=PBY[p.gk]||[]).push(p); });
+const MATS = D.mats||{}, CHAINS = D.chains||[];
+const ROLE = {
+  up:  {t:'ต้นน้ำ', ic:'🌱', col:'#15803d', bg:'#ecfdf3', d:'ผลิตวัตถุดิบ ผลผลิตเกษตร ส่วนผสม หรือปัจจัยการผลิต ให้กลุ่มอื่นนำไปใช้ต่อ'},
+  mid: {t:'กลางน้ำ', ic:'🏭', col:'#1d4ed8', bg:'#eff4ff', d:'แปรรูปหรือผลิตเป็นสินค้าสำเร็จรูป'},
+  down:{t:'ปลายน้ำ', ic:'🚚', col:'#c2410c', bg:'#fff4ed', d:'มีช่องทางตลาดกว้าง (Modern Trade · ศูนย์จำหน่าย OTOP · OTOP Trader · ส่งออก · ร้านออนไลน์) ช่วยกระจายสินค้าให้กลุ่มอื่นได้'}};
+const LINK = {buy:{t:'หาวัตถุดิบจาก',o:1}, sell:{t:'ส่งวัตถุดิบให้',o:2}, input:{t:'ปัจจัยการผลิต',o:3}, market:{t:'ฝากขายกับ',o:4}, collect:{t:'รวบรวมสินค้าจาก',o:5}, bundle:{t:'ทำชุดสินค้าร่วมกับ',o:6}};
+const roleBadges = g => ((g.vc&&g.vc.roles)||[]).map(r=>'<span class="role r-'+r+'">'+ROLE[r].ic+' '+ROLE[r].t+'</span>').join('');
+const DISTS = [...new Set(G.map(g=>g.district).concat(P.map(p=>p.district)))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'th'));
+const CATS = Object.keys(CAT_IC).filter(c=>P.some(p=>p.cat===c)).concat([...new Set(P.map(p=>p.cat))].filter(c=>!CAT_IC[c]));
+const TABS = ['ov','mp','pr','gr','sc'];
+const S = {mt:'prod', tab:'ov', d:'', c:'', g:'', q:'', limP:60, limG:40, vr:'', vm:'', lt:'', limL:30};
+
+// ---------- ตัวกรอง ----------
+function opts(sel, all, list, lab){ sel.innerHTML = '<option value="">'+all+'</option>' + list.map(v=>'<option value="'+esc(v)+'">'+esc(lab?lab(v):v)+'</option>').join(''); }
+opts($('#f-d'),D.scope?'อ.'+D.scope:'ทุกอำเภอ (16)',D.scope?[]:DISTS,v=>'อ.'+v);
+opts($('#f-c'),'ทุกประเภท',CATS,v=>(CAT_IC[v]||'')+' '+v);
+opts($('#f-g'),'ทุกเกรด',GRADES,v=>'เกรด '+v);
+const norm = t => String(t||'').toLowerCase();
+function pMatch(p, anyD){
+  if(S.d && !anyD && p.district!==S.d) return false;
+  if(S.c && p.cat!==S.c) return false;
+  if(S.g && p.grade!==S.g) return false;
+  if(S.q){ const q=norm(S.q); if(![p.name,p.group,p.tambon,p.feature,p.benefit,p.sub].some(x=>norm(x).includes(q))) return false; }
+  return true;
+}
+function gMatch(g, anyD){
+  if(S.d && !anyD && g.district!==S.d) return false;
+  const ps = PBY[g.k]||[];
+  if(S.c && !ps.some(p=>p.cat===S.c)) return false;
+  if(S.g && !ps.some(p=>p.grade===S.g)) return false;
+  if(S.q){ const q=norm(S.q); if(![g.name,g.head,g.tambon].some(x=>norm(x).includes(q)) && !ps.some(p=>norm(p.name).includes(q))) return false; }
+  return true;
+}
+function setF(k,v){ S[k]=v; const el={d:'#f-d',c:'#f-c',g:'#f-g',q:'#f-q'}[k]; if(el) $(el).value=v; S.limP=60; S.limG=40; S.limL=30; render(); }
+['d','c','g'].forEach(k=>$('#f-'+k).addEventListener('change',e=>setF(k,e.target.value)));
+let qt; $('#f-q').addEventListener('input',e=>{clearTimeout(qt); qt=setTimeout(()=>setF('q',e.target.value.trim()),250);});
+function activeChips(){
+  const a=[]; if(S.d)a.push(['d','อ.'+S.d]); if(S.c)a.push(['c',S.c]); if(S.g)a.push(['g','เกรด '+S.g]); if(S.q)a.push(['q','“'+S.q+'”']);
+  $('#active').innerHTML = a.map(([k,t])=>'<button class="chip" data-clr="'+k+'">'+esc(t)+' ✕</button>').join('') + (a.length>1?'<button class="chip" data-clr="all">ล้างทั้งหมด</button>':'');
+}
+$('#active').addEventListener('click',e=>{const b=e.target.closest('[data-clr]'); if(!b)return; const k=b.dataset.clr; if(k==='all'){['d','c','g','q'].forEach(x=>{S[x]='';const el=$('#f-'+x); if(el) el.value='';}); render();} else setF(k,'');});
+
+// ---------- แท็บ ----------
+function setTab(t, push){ S.tab=t; document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); TABS.forEach(x=>$('#v-'+x).hidden = x!==t); if(push!==false) history.replaceState(null,'','#'+t); render(); window.scrollTo({top:0}); }
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]'); if(b) setTab(b.dataset.tab);});
+
+// ---------- ภาพรวม ----------
+function bars(rows, total, onKey, wide){
+  const max = Math.max(1,...rows.map(r=>r.total));
+  return '<div class="bars'+(wide?' wide':'')+'">'+rows.map(r=>'<div class="row" data-k="'+esc(r.key)+'" data-on="'+onKey+'"><div>'+esc(r.label)+'</div><div class="track">'+
+    r.parts.map(pt=>'<div class="fill" style="width:'+(pt.v/max*100).toFixed(2)+'%;background:'+pt.col+'" title="'+esc(pt.t+': '+fmt(pt.v))+'"></div>').join('')+
+    '</div><div class="val">'+fmt(r.total)+'</div></div>').join('')+'</div>';
+}
+function renderOv(){
+  const ps = P.filter(pMatch), gs = G.filter(gMatch);
+  const ppl = gs.reduce((a,g)=>a+(g.people||g.members||0),0);
+  const gA = ps.filter(p=>p.grade==='A').length, exp = gs.filter(g=>g.export).length, se = gs.filter(g=>g.se).length;
+  const rc = r => gs.filter(g=>g.vc.roles.includes(r)).length;
+  let h = '<div class="kpis">'+
+    k(fmt(gs.length),'กลุ่ม/ผู้ประกอบการ','gr')+k(fmt(ps.length),'ผลิตภัณฑ์','pr')+k(fmt(gA),'ผลิตภัณฑ์เกรด A','prA')+
+    k(fmt(ppl),'ผู้ประกอบการ+สมาชิก+แรงงาน')+k(fmt(exp),'กลุ่มที่มีช่องทางส่งออก')+k(fmt(se),'จดทะเบียนวิสาหกิจชุมชน')+
+    k('🌱 '+fmt(rc('up'))+' · 🏭 '+fmt(rc('mid'))+' · 🚚 '+fmt(rc('down')),'ต้นน้ำ · กลางน้ำ · ปลายน้ำ (AI วิเคราะห์)','sc')+'</div>';
+  // อำเภอ x ประเภท
+  const byD = DISTS.map(d=>{const x=ps.filter(p=>p.district===d); return {key:d,label:d,total:x.length,parts:CATS.map(c=>({t:c,v:x.filter(p=>p.cat===c).length,col:CAT_COL[c]||'#94a3b8'}))};}).sort((a,b)=>b.total-a.total);
+  h += '<div class="sec"><h2>📍 ผลิตภัณฑ์แยกอำเภอ <span class="sp"></span><button class="chip" data-go="mp">🗺️ ดูบนแผนที่</button><span class="note">แตะแถวเพื่อกรองอำเภอ</span></h2>'+bars(byD,ps.length,'d')+
+    '<div class="legend">'+CATS.map(c=>'<span><i style="background:'+(CAT_COL[c]||'#94a3b8')+'"></i>'+esc(c)+'</span>').join('')+'</div></div>';
+  // ประเภท
+  h += '<div class="sec"><h2>🗂️ แยกประเภทผลิตภัณฑ์</h2><div class="tiles">'+CATS.map(c=>{const x=ps.filter(p=>p.cat===c); const gn=new Set(x.map(p=>p.gk)).size;
+    return '<button class="tile" data-cat="'+esc(c)+'"><div class="ic">'+(CAT_IC[c]||'📦')+'</div><b>'+esc(c)+'</b><span>'+fmt(x.length)+' ผลิตภัณฑ์ · '+fmt(gn)+' กลุ่ม · เกรด A '+fmt(x.filter(p=>p.grade==='A').length)+'</span></button>';}).join('')+'</div></div>';
+  // เกรด
+  const gr = GRADES.map(g=>({key:g,label:'เกรด '+g,total:ps.filter(p=>p.grade===g).length,parts:[{t:'เกรด '+g,v:ps.filter(p=>p.grade===g).length,col:getComputedStyle(document.documentElement).getPropertyValue('--'+g)}]}));
+  h += '<div class="sec"><h2>⭐ เกรดผลิตภัณฑ์ (จากระบบ otop2)</h2>'+bars(gr,ps.length,'g')+'<p class="note">เกรดตามช่อง “เกรดผลิตภัณฑ์” ในระบบลงทะเบียน OTOP (otop2.cdd.go.th) ณ วันที่ดึงข้อมูล</p></div>';
+  // ประเภทย่อยยอดนิยม
+  const sub = {}; ps.forEach(p=>{if(p.sub) sub[p.sub]=(sub[p.sub]||0)+1;});
+  const top = Object.entries(sub).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  h += '<div class="sec"><h2>🏷️ ประเภทย่อยที่มีมากที่สุด</h2><div class="chips">'+top.map(([k2,v])=>'<button class="chip" data-q="'+esc(k2)+'">'+esc(k2)+' · '+fmt(v)+'</button>').join('')+'</div></div>';
+  $('#v-ov').innerHTML = h;
+  function k(v,t,go){return '<div class="kpi"'+(go?' style="cursor:pointer" data-go="'+go+'"':'')+'><b>'+v+'</b><span>'+t+'</span></div>';}
+}
+$('#v-ov').addEventListener('click',e=>{
+  const r=e.target.closest('.row[data-k]'); if(r){ setF(r.dataset.on, r.dataset.k); if(r.dataset.on==='g') setTab('pr'); return; }
+  const t=e.target.closest('[data-cat]'); if(t){ setF('c',t.dataset.cat); setTab('pr'); return; }
+  const q=e.target.closest('[data-q]'); if(q){ setF('q',q.dataset.q); setTab('pr'); return; }
+  const g=e.target.closest('[data-go]'); if(g){ if(g.dataset.go==='prA'){ setF('g','A'); setTab('pr'); } else setTab(g.dataset.go); }
+});
+
+// ---------- ผลิตภัณฑ์ ----------
+function imgTag(p, cls){ return p.img ? '<img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.name)+'"'+(cls?' class="'+cls+'"':'')+'>' : ''; }
+function renderPr(){
+  const ps = P.filter(pMatch).sort((a,b)=>(GRADES.indexOf(a.grade)+9)%9 - (GRADES.indexOf(b.grade)+9)%9 || a.district.localeCompare(b.district,'th') || a.name.localeCompare(b.name,'th'));
+  let h = '<div class="sec" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">พบ '+fmt(ps.length)+' ผลิตภัณฑ์</b><button class="btn" data-csv="pr">⬇️ CSV ตามตัวกรอง</button></div>';
+  if(!ps.length){ $('#v-pr').innerHTML = h+'<div class="empty">ไม่พบผลิตภัณฑ์ตามตัวกรอง</div>'; return; }
+  h += '<div class="grid">'+ps.slice(0,S.limP).map(p=>'<button class="pcard" data-p="'+esc(p.k)+'"><div class="ph">'+(imgTag(p)||(CAT_IC[p.cat]||'📦'))+'<span class="grade g-'+esc(p.grade)+'">'+esc(p.grade)+'</span></div><div class="bd"><div class="nm">'+esc(p.name)+'</div><div class="gp">'+esc(p.group)+'</div><div class="gp">📍 '+esc(p.tambon?('ต.'+p.tambon+' '):'')+'อ.'+esc(p.district)+'</div></div></button>').join('')+'</div>';
+  if(ps.length>S.limP) h += '<button class="more" data-more="P">แสดงเพิ่ม ('+fmt(ps.length-S.limP)+' รายการ)</button>';
+  $('#v-pr').innerHTML = h;
+}
+$('#v-pr').addEventListener('click',e=>{
+  const c=e.target.closest('[data-p]'); if(c){ openP(c.dataset.p); return; }
+  if(e.target.closest('[data-more]')){ S.limP+=60; renderPr(); return; }
+  if(e.target.closest('[data-csv]')) csvProducts();
+});
+
+// ---------- กลุ่ม ----------
+const C_IC = {facebook:'📘 Facebook',line:'💬 LINE',instagram:'📷 Instagram',tiktok:'🎵 TikTok',youtube:'▶️ YouTube',twitter:'𝕏',email:'✉️',web:'🌐',shopee:'🛒 Shopee',lazada:'🛒 Lazada',other:'📢'};
+function contactBtns(g, full){
+  let h = (g.phones||[]).map(ph=>'<a class="cbtn tel" href="tel:'+esc(ph.replace(/-/g,''))+'">📞 '+esc(ph)+'</a>').join('');
+  Object.entries(g.contact||{}).forEach(([k2,c])=>{
+    const lab = (C_IC[k2]||k2) + (full||['email','web','other','twitter'].includes(k2) ? ' '+c.t : '');
+    h += c.u ? '<a class="cbtn" href="'+esc(c.u)+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.t)+'">'+esc(lab)+'</a>' : '<span class="cbtn" title="'+esc(c.t)+'">'+esc((C_IC[k2]||k2)+' '+c.t)+'</span>';
+  });
+  return h;
+}
+function renderGr(){
+  const gs = G.filter(gMatch).sort((a,b)=>a.district.localeCompare(b.district,'th')||a.tambon.localeCompare(b.tambon,'th')||a.name.localeCompare(b.name,'th'));
+  let h = '<div class="sec" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">พบ '+fmt(gs.length)+' กลุ่ม/ผู้ประกอบการ</b><button class="btn" data-csv="gr">⬇️ CSV ตามตัวกรอง</button></div>';
+  if(!gs.length){ $('#v-gr').innerHTML = h+'<div class="empty">ไม่พบกลุ่มตามตัวกรอง</div>'; return; }
+  h += '<div class="list">'+gs.slice(0,S.limG).map(g=>{ const ps=(PBY[g.k]||[]);
+    return '<div class="gcard"><div><div class="nm" data-g="'+esc(g.k)+'">'+esc(g.name||'(ไม่มีชื่อกลุ่ม)')+'</div><div class="meta">'+esc(g.kind)+' · '+esc(g.head)+' · ต.'+esc(g.tambon)+' อ.'+esc(g.district)+'</div><div>'+roleBadges(g)+(g.vc.links.length?' <button class="chip sm" data-g="'+esc(g.k)+'">🤝 เชื่อมได้ '+g.vc.links.length+' กลุ่ม</button>':'')+'</div></div>'+
+      '<div class="meta" style="text-align:right">'+fmt(ps.length)+' ผลิตภัณฑ์'+(ps.some(p=>p.grade==='A')?'<br><span class="grade g-A">A</span>':'')+'</div>'+
+      '<div class="contacts">'+contactBtns(g)+'</div>'+
+      (ps.length?'<div class="thumbs" style="grid-column:1/-1">'+ps.slice(0,10).map(p=>p.img?'<img loading="lazy" src="'+esc(p.img)+'" data-p="'+esc(p.k)+'" title="'+esc(p.name)+'" alt="">':'<div class="nop" data-p="'+esc(p.k)+'" title="'+esc(p.name)+'"></div>').join('')+'</div>':'')+'</div>';}).join('')+'</div>';
+  if(gs.length>S.limG) h += '<button class="more" data-more="G">แสดงเพิ่ม ('+fmt(gs.length-S.limG)+' กลุ่ม)</button>';
+  $('#v-gr').innerHTML = h;
+}
+$('#v-gr').addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'); if(p){ openP(p.dataset.p); return; }
+  const g=e.target.closest('[data-g]'); if(g){ openG(g.dataset.g); return; }
+  if(e.target.closest('[data-more]')){ S.limG+=40; renderGr(); return; }
+  if(e.target.closest('[data-csv]')) csvGroups();
+});
+
+// ---------- ห่วงโซ่อุปทาน (AI วิเคราะห์ ต้นน้ำ–กลางน้ำ–ปลายน้ำ) ----------
+function gLink(k, extra){ const g=GBY[k]; return g ? '<a href="#" class="glink" data-g="'+esc(k)+'">'+esc(g.name||'(ไม่มีชื่อ)')+'</a>'+(extra===false?'':' <span class="note">อ.'+esc(g.district)+'</span>') : ''; }
+function pairList(gs){
+  // คู่ไม่ซ้ำ (A–B เท่ากับ B–A) เลือกทิศที่อ่านง่าย: ต้นน้ำ→กลางน้ำ, กลุ่มเล็ก→ปลายน้ำ
+  const seen = new Set(), out = [], inF = new Set(gs.map(g=>g.k));
+  gs.forEach(g=>g.vc.links.forEach(L=>{
+    if(S.lt && L.t!==S.lt && !(S.lt==='buy'&&L.t==='sell') && !(S.lt==='market'&&L.t==='collect')) return;
+    const key=[g.k,L.g].sort().join('|'); if(seen.has(key)) return; seen.add(key);
+    let a=g.k, b=L.g, t=L.t;
+    if(t==='buy'){ a=L.g; b=g.k; t='sell'; } else if(t==='collect'){ a=L.g; b=g.k; t='market'; }
+    out.push({a,b,t,r:L.r,both:inF.has(L.g)});
+  }));
+  return out.sort((x,y)=>(y.both-x.both) || LINK[x.t].o-LINK[y.t].o);
+}
+const PAIR_T = {sell:'🌱→🏭 วัตถุดิบ', input:'🧰 ปัจจัยการผลิต', market:'🏭→🚚 ช่องทางตลาด', bundle:'🎁 ชุดสินค้าร่วม'};
+function renderSc(){
+  const gs = G.filter(gMatch).filter(g=>g.vc.roles.length);
+  const gsR = S.vr ? gs.filter(g=>g.vc.roles.includes(S.vr)) : gs;
+  const inF = new Set(gs.map(g=>g.k));
+  const rc = r => gs.filter(g=>g.vc.roles.includes(r)).length;
+  let h = '<div class="sec"><h2>🔗 ห่วงโซ่อุปทาน OTOP'+(S.d?' · อ.'+esc(S.d):' จังหวัดสงขลา')+'</h2>'+
+    '<div class="ai">🤖 <b>วิเคราะห์โดย AI (Claude)</b> จากชื่อผลิตภัณฑ์ ประเภทย่อย ลักษณะเด่น/ภูมิปัญญา และช่องทางขายที่ผู้ประกอบการกรอกในระบบ otop2 — เป็น<b>ข้อเสนอเบื้องต้น</b>เพื่อช่วยเจ้าหน้าที่มองหาคู่ค้า ควรโทรสอบถามกลุ่มก่อนจับคู่จริง · ไม่ใช้ข้อมูลรายได้</div>'+
+    '<div class="flow">'+['up','mid','down'].map((r,i)=>(i?'<div class="arrow">➜</div>':'')+
+      '<button class="rcard r-'+r+(S.vr===r?' on':'')+'" data-vr="'+r+'"><div class="ic">'+ROLE[r].ic+'</div><b>'+ROLE[r].t+' '+fmt(rc(r))+' กลุ่ม</b><span>'+esc(ROLE[r].d)+'</span></button>').join('')+'</div>'+
+    '<p class="note">กลุ่มหนึ่งเป็นได้หลายบทบาท (เช่น ปลูกเอง–แปรรูปเอง) · แตะการ์ดเพื่อกรองรายการคู่ค้าด้านล่างตามบทบาท</p></div>';
+
+  // ห่วงโซ่รายวัตถุดิบ
+  const cv = CHAINS.map(c=>({c, up:c.up.filter(k=>inF.has(k)), mid:c.mid.filter(k=>inF.has(k)), down:c.down.filter(k=>inF.has(k))})).filter(x=>x.up.length+x.mid.length);
+  h += '<div class="sec"><h2>🧭 ห่วงโซ่รายวัตถุดิบ <span class="sp"></span><span class="note">แตะเพื่อดูว่าใครอยู่ตรงไหน</span></h2><div class="chains">'+
+    cv.map(x=>'<button class="chain'+(S.vm===x.c.k?' on':'')+'" data-vm="'+esc(x.c.k)+'"><div class="cn">'+x.c.ic+' '+esc(x.c.name)+'</div>'+
+      '<div class="cf"><span class="r-up">🌱 '+x.up.length+'</span>➜<span class="r-mid">🏭 '+x.mid.length+'</span>➜<span class="r-down">🚚 '+x.down.length+'</span></div>'+
+      (x.c.gap?'<div class="gapt">⚠️ '+esc(x.c.gap.split(':')[0])+'</div>':'')+'</button>').join('')+'</div>';
+  const sel = cv.find(x=>x.c.k===S.vm);
+  if(sel){
+    const col = (r,ks)=>'<div class="ccol r-'+r+'"><h4>'+ROLE[r].ic+' '+ROLE[r].t+' ('+ks.length+')</h4>'+(ks.length?ks.slice(0,40).map(k=>'<div>'+gLink(k)+'</div>').join('')+(ks.length>40?'<div class="note">และอีก '+(ks.length-40)+' กลุ่ม</div>':''):'<div class="note">ยังไม่พบในระบบ</div>')+'</div>';
+    h += '<div class="cdet"><h3>'+sel.c.ic+' ห่วงโซ่'+esc(sel.c.name)+(S.d?' · อ.'+esc(S.d):'')+'</h3>'+
+      (sel.c.note?'<p>💡 '+esc(sel.c.note)+'</p>':'')+(sel.c.gap?'<p class="gapl">⚠️ '+esc(sel.c.gap)+'</p>':'')+(sel.c.gap2?'<p class="gapl">⚠️ '+esc(sel.c.gap2)+'</p>':'')+
+      '<div class="ccols">'+col('up',sel.up)+col('mid',sel.mid)+col('down',sel.down)+'</div></div>';
+  }
+  h += '</div>';
+
+  // คู่ที่ AI แนะนำ
+  const pairs = pairList(gsR);
+  h += '<div class="sec"><h2>🤝 คู่ที่ AI แนะนำให้เชื่อมโยงการค้า'+(S.vr?' · '+ROLE[S.vr].ic+' '+ROLE[S.vr].t:'')+'</h2>'+
+    '<div class="metrics">'+[['','ทั้งหมด']].concat(Object.entries(PAIR_T)).map(([k2,t])=>'<button data-lt="'+k2+'"'+(S.lt===(k2==='sell'?'buy':k2)||(!S.lt&&!k2)?' class="on"':'')+'>'+esc(t)+'</button>').join('')+'</div>'+
+    '<p class="note">พบ '+fmt(pairs.length)+' คู่ · เรียงคู่ที่อยู่ในพื้นที่/ตัวกรองเดียวกันก่อน · ใกล้กัน (ตำบล/อำเภอเดียวกัน) มาก่อน</p>'+
+    (pairs.length?'<div class="pairs">'+pairs.slice(0,S.limL).map(x=>'<div class="pair"><div class="pt">'+esc(PAIR_T[x.t]||x.t)+'</div><div class="pab"><div>'+gLink(x.a)+'</div><div class="parr">➜</div><div>'+gLink(x.b)+'</div></div><div class="note">'+esc(x.r)+'</div></div>').join('')+'</div>'+
+      (pairs.length>S.limL?'<button class="more" data-more="L">แสดงเพิ่ม ('+fmt(pairs.length-S.limL)+' คู่)</button>':''):'<div class="empty">ไม่พบคู่ตามตัวกรอง</div>')+'</div>';
+
+  // ข้อสังเกตจาก AI
+  const gaps = cv.filter(x=>x.c.gap||x.c.gap2);
+  h += '<div class="sec"><h2>💡 ข้อสังเกตจาก AI (ทั้งจังหวัด)</h2><ul class="gaps">'+
+    gaps.map(x=>'<li><a href="#" data-vm="'+esc(x.c.k)+'">'+x.c.ic+' '+esc(x.c.name)+'</a> — '+esc(x.c.gap||x.c.gap2)+'</li>').join('')+
+    '<li>🚚 กลุ่มปลายน้ำมี '+fmt(G.filter(g=>g.vc.roles.includes('down')).length)+' กลุ่ม ขณะที่ '+fmt(G.filter(g=>g.vc.roles.length&&g.vc.mkt<=1).length)+' กลุ่มยังขายแค่ที่ทำการกลุ่ม/ไม่มีช่องทางออนไลน์ → ใช้กลุ่มปลายน้ำเป็นพี่เลี้ยง/จุดรวมสินค้าในแต่ละอำเภอ</li></ul></div>';
+
+  if((D.scStatus||[]).length) h += '<details class="sec"><summary><b>📋 สถานะการบันทึกผู้ได้รับประโยชน์ในห่วงโซ่อุปทาน (ระบบ otop2) รายอำเภอ</b></summary><div class="tbl" style="margin-top:8px"><table><thead><tr><th>อำเภอ</th><th>สถานะ</th><th>อัปเดตล่าสุด</th></tr></thead><tbody>'+
+    D.scStatus.map(r=>'<tr><td>'+esc(r.district)+'</td><td class="'+(r.status==='บันทึกครบ'?'st-ok':r.status==='บันทึกบางส่วน'?'st-part':'st-no')+'">'+esc(r.status)+'</td><td>'+esc(r.updated)+'</td></tr>').join('')+'</tbody></table></div></details>';
+  $('#v-sc').innerHTML = h;
+}
+$('#v-sc').addEventListener('click',e=>{
+  const g=e.target.closest('[data-g]'); if(g){ e.preventDefault(); openG(g.dataset.g); return; }
+  const vr=e.target.closest('[data-vr]'); if(vr){ S.vr = S.vr===vr.dataset.vr?'':vr.dataset.vr; S.limL=30; renderSc(); return; }
+  const vm=e.target.closest('[data-vm]'); if(vm){ e.preventDefault(); S.vm = S.vm===vm.dataset.vm?'':vm.dataset.vm; renderSc(); if(S.vm){ const el=document.querySelector('.cdet'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+  const lt=e.target.closest('[data-lt]'); if(lt){ S.lt = lt.dataset.lt==='sell'?'buy':lt.dataset.lt; S.limL=30; renderSc(); return; }
+  if(e.target.closest('[data-more]')){ S.limL+=30; renderSc(); }
+});
+
+// ---------- รายละเอียด ----------
+const dlg=$('#dlg');
+function show(h){ $('#dlgb').innerHTML='<button class="x" data-x aria-label="ปิด">✕</button>'+h; if(!dlg.open) dlg.showModal(); $('#dlgb').scrollTop=0; }
+dlg.addEventListener('click',e=>{ if(e.target===dlg || e.target.closest('[data-x]')) dlg.close(); const p=e.target.closest('[data-p]'); if(p) openP(p.dataset.p); const g=e.target.closest('[data-g]'); if(g){ e.preventDefault(); openG(g.dataset.g); } });
+function kv(rows){ return '<dl class="kv">'+rows.filter(r=>r[1]!==''&&r[1]!=null&&r[1]!==0).map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>'; }
+function openP(k){
+  const p=PK[k]; if(!p) return; const g=GBY[p.gk];
+  show('<h3>'+esc(p.name)+'</h3><div><span class="grade g-'+esc(p.grade)+'">เกรด '+esc(p.grade)+'</span> <span class="tag">'+(CAT_IC[p.cat]||'')+' '+esc(p.cat)+'</span>'+(p.sub?'<span class="tag">'+esc(p.sub)+'</span>':'')+'<span class="role r-'+p.vc+'">'+ROLE[p.vc].ic+' '+ROLE[p.vc].t+'</span></div>'+
+    (p.img?'<img class="big" src="'+esc(p.img)+'" alt="">':'<div class="box">ไม่มีรูปในระบบ</div>')+
+    '<div class="box"><h4>🇹🇭 ลักษณะที่แสดงความเป็นไทย / ภูมิปัญญาไทย</h4>'+esc(p.feature||'-')+'</div>'+
+    '<div class="box"><h4>✅ ประโยชน์ใช้สอยของผลิตภัณฑ์</h4>'+esc(p.benefit||'-')+'</div>'+
+    kv([['ราคา',p.price?fmt(p.price)+' บาท'+(p.saleUnit?' / '+esc(p.saleUnit):''):''],['ปริมาณ',esc(p.qty)],['อายุการเก็บรักษา',esc(p.shelf)],
+        ['มาตรฐาน',esc(p.quality.join(' · '))],['กลุ่มศักยภาพ',esc(p.potential)],['กลุ่มการพัฒนา',esc(p.develop)],['กลุ่มการตลาด',esc(p.market.join(' · '))],['กลุ่มการผลิต',esc(p.produce)],
+        ['กำลังผลิต/เดือน',p.capMonth?fmt(p.capMonth):''],['บรรจุภัณฑ์',p.pack?('มี'+(p.packMat?' · '+esc(p.packMat):'')):''],['ทรัพย์สินทางปัญญา',esc(p.ip.join(' · '))],
+        ['รางวัล',p.award?'มี':''],['เข้าร่วมโครงการ',p.project?'มี':''],['ปีจดทะเบียน',esc(p.year)],['พื้นที่','ต.'+esc(p.tambon)+' อ.'+esc(p.district)]])+
+    (g?'<div class="box" style="white-space:normal"><h4>🏠 <a href="#" data-g="'+esc(g.k)+'">'+esc(g.name)+'</a></h4><div class="note">'+esc(g.kind)+' · '+esc(g.head)+'</div><div class="contacts" style="margin-top:6px">'+contactBtns(g,true)+'</div>'+
+      (g.vc.links.length?'<button class="btn" style="margin-top:8px" data-g="'+esc(g.k)+'">🤝 ดูกลุ่มที่เชื่อมโยงได้ ('+g.vc.links.length+')</button>':'')+'</div>':'<div class="box">ไม่พบข้อมูลกลุ่มเจ้าของในรายการที่อนุมัติแล้ว</div>'));
+}
+function openG(k){
+  const g=GBY[k]; if(!g) return; const ps=PBY[k]||[]; const v=g.vc;
+  const links = v.links.slice().sort((a,b)=>LINK[a.t].o-LINK[b.t].o);
+  show('<h3>'+esc(g.name)+'</h3><div class="note">'+esc(g.kind)+' · ต.'+esc(g.tambon)+' อ.'+esc(g.district)+'</div>'+
+    '<div class="contacts" style="margin:10px 0">'+contactBtns(g,true)+'</div>'+
+    (v.roles.length?'<div class="box vcbox"><h4>🔗 ห่วงโซ่อุปทาน (AI วิเคราะห์)</h4><div>'+roleBadges(g)+'</div><ul>'+v.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+
+      (links.length?'<h4 style="margin-top:10px">🤝 เชื่อมโยงการค้าได้กับ ('+links.length+' กลุ่ม)</h4><div class="links">'+links.map(L=>{ const o=GBY[L.g]; if(!o) return '';
+        return '<div class="lk"><span class="lt t-'+L.t+'">'+esc(LINK[L.t].t)+'</span> '+gLink(L.g)+' '+roleBadges(o)+'<div class="note">'+esc(L.r)+'</div>'+
+          (o.phones[0]?'<a class="cbtn tel" style="margin-top:4px" href="tel:'+esc(o.phones[0].replace(/-/g,''))+'">📞 '+esc(o.phones[0])+'</a>':'')+'</div>'; }).join('')+'</div>':'')+
+      '<p class="note" style="margin:8px 0 0">ข้อเสนอเบื้องต้นจาก AI — ตรวจสอบกับกลุ่มก่อนจับคู่จริง</p></div>':'')+
+    kv([['ประธาน/เจ้าของ',esc(g.head)],['ที่อยู่',esc(g.addr)],['อปท.',esc(g.lao)],['จำนวนคน',g.people?fmt(g.people)+' คน (ผู้ประกอบการ+สมาชิก+แรงงาน)':''],['สมาชิก/แรงงาน',g.members?fmt(g.members):''],
+        ['แรงงานในชุมชน',g.laborIn?fmt(g.laborIn):''],['ขายออนไลน์',esc(g.sellOnline.join(' · '))],['ขายในประเทศ',esc(g.sellLocal.join(' · '))],
+        ['ส่งออก',g.export?('มี'+(g.exportTo?' · '+esc(g.exportTo):'')):''],['เชื่อมโยงชุมชน',esc(g.link.join(' · '))],['ต้องการสนับสนุน',esc(g.needs.join(' · '))],
+        ['วิสาหกิจชุมชน',g.se?'จดทะเบียนแล้ว':''],['วันจัดตั้ง',esc(g.founded)],['อนุมัติในระบบ',esc(g.approved)]])+
+    '<h4 style="margin:12px 0 6px">🛍️ ผลิตภัณฑ์ ('+ps.length+')</h4><div class="grid">'+ps.map(p=>'<button class="pcard" data-p="'+esc(p.k)+'"><div class="ph">'+(imgTag(p)||(CAT_IC[p.cat]||'📦'))+'<span class="grade g-'+esc(p.grade)+'">'+esc(p.grade)+'</span></div><div class="bd"><div class="nm">'+esc(p.name)+'</div><div class="gp">'+esc(p.cat)+'</div></div></button>').join('')+'</div>');
+}
+
+// ---------- แผนที่ ----------
+const METRICS = [
+  {k:'prod', t:'🛍️ ผลิตภัณฑ์', u:'รายการ', f:(ps,gs)=>ps.length},
+  {k:'grp',  t:'🏠 กลุ่ม', u:'กลุ่ม', f:(ps,gs)=>gs.length},
+  {k:'A',    t:'⭐ เกรด A', u:'รายการ', f:(ps,gs)=>ps.filter(p=>p.grade==='A').length},
+  {k:'up',   t:'🌱 ต้นน้ำ', u:'กลุ่ม', f:(ps,gs)=>gs.filter(g=>g.vc.roles.includes('up')).length},
+  {k:'mid',  t:'🏭 กลางน้ำ', u:'กลุ่ม', f:(ps,gs)=>gs.filter(g=>g.vc.roles.includes('mid')).length},
+  {k:'down', t:'🚚 ปลายน้ำ', u:'กลุ่ม', f:(ps,gs)=>gs.filter(g=>g.vc.roles.includes('down')).length},
+  {k:'ppl',  t:'👥 คน (สมาชิก+แรงงาน)', u:'คน', f:(ps,gs)=>gs.reduce((a,g)=>a+(g.people||g.members||0),0)},
+  {k:'exp',  t:'✈️ ส่งออก', u:'กลุ่ม', f:(ps,gs)=>gs.filter(g=>g.export).length},
+];
+function mix(a,b,t){ const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)); const A=h(a),B=h(b); return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join(''); }
+function scale(v,max){ if(!v) return '#eef1f6'; const t=Math.sqrt(v/max); return t<.5 ? mix('#dbe7ff','#4f7be0',t*2) : mix('#4f7be0','#13286b',(t-.5)*2); }
+function renderMap(){
+  if(!window.HK_MAP){ $('#v-mp').innerHTML='<div class="empty">ไม่พบแผนที่</div>'; return; }
+  const M = METRICS.find(x=>x.k===S.mt)||METRICS[0];
+  const ps = P.filter(p=>pMatch(p,true)), gs = G.filter(g=>gMatch(g,true));
+  const val = {}; DISTS.forEach(d=>{ val[d]=M.f(ps.filter(p=>p.district===d), gs.filter(g=>g.district===d)); });
+  const max = Math.max(1,...Object.values(val)), total = Object.values(val).reduce((a,b)=>a+b,0);
+  const show = v => fmt(v)+' '+M.u;
+  const D2 = HK_MAP.districts;
+  let svg = '<svg class="mapsvg" viewBox="-6 -6 '+(HK_MAP.w+12)+' '+(HK_MAP.h+12)+'" role="img" aria-label="แผนที่จังหวัดสงขลา '+esc(M.t)+' รายอำเภอ">'+
+    '<text x="64" y="206" class="water">ทะเลสาบ</text><text x="64" y="217" class="water">สงขลา</text><text x="250" y="150" class="water">อ่าวไทย</text>'+
+    Object.keys(D2).map(k=>{ const v=val[k]||0; return '<path d="'+D2[k].d+'" fill="'+scale(v,max)+'" data-dist="'+esc(k)+'"'+(S.d===k?' class="sel"':'')+'><title>อ.'+esc(k)+': '+esc(show(v))+'</title></path>'; }).join('')+
+    Object.keys(D2).map(k=>{ const v=val[k]||0, dark=v&&Math.sqrt(v/max)>.55, c=D2[k];
+      return '<text x="'+c.x+'" y="'+(c.y-3)+'" class="lab'+(dark?' dark':'')+'">'+esc(k)+'</text><text x="'+c.x+'" y="'+(c.y+9)+'" class="lab v'+(dark?' dark':'')+'">'+esc(fmt(v))+'</text>'; }).join('')+
+    '</svg>';
+  let h = '<div class="mapwrap"><div class="mapbox"><div class="metrics">'+METRICS.map(x=>'<button data-mt="'+x.k+'"'+(x.k===M.k?' class="on"':'')+'>'+x.t+'</button>').join('')+'</div>'+svg+
+    '<div class="grad" style="background:linear-gradient(90deg,#dbe7ff,#4f7be0,#13286b)"></div><div class="gradlab"><span>น้อย</span><span>'+esc(M.t.replace(/^\S+\s/,''))+' สูงสุด '+esc(show(max))+'</span></div>'+
+    '<p class="note">แตะอำเภอบนแผนที่เพื่อดูรายละเอียด · ใช้ตัวกรองประเภท/เกรด/ค้นหาด้านบนร่วมได้ · ขอบเขตอำเภอ: geoBoundaries (CC BY 3.0 IGO)</p></div><div>';
+  if(S.d){
+    const dp = ps.filter(p=>p.district===S.d), dg = gs.filter(g=>g.district===S.d);
+    const rank = DISTS.slice().sort((a,b)=>val[b]-val[a]).indexOf(S.d)+1;
+    const top = dp.slice().sort((a,b)=>(GRADES.indexOf(a.grade)+9)%9-(GRADES.indexOf(b.grade)+9)%9 || (b.img?1:0)-(a.img?1:0)).slice(0,8);
+    const tam = {}; dg.forEach(g=>{ if(g.tambon) tam[g.tambon]=(tam[g.tambon]||0)+1; });
+    h += '<div class="sec"><div class="dhead"><h2>📍 อำเภอ'+esc(S.d)+'</h2><button class="btn" data-clrd>✕ ดูทั้งจังหวัด</button></div>'+
+      '<p class="note">อันดับ '+rank+' จาก '+DISTS.length+' อำเภอ ด้าน'+esc(M.t.replace(/^\S+\s/,''))+' ('+esc(show(val[S.d]||0))+(total?' · '+Math.round((val[S.d]||0)/total*100)+'% ของจังหวัด':'')+')</p>'+
+      '<div class="kpis">'+[[fmt(dg.length),'กลุ่ม'],[fmt(dp.length),'ผลิตภัณฑ์'],[fmt(dp.filter(p=>p.grade==='A').length),'เกรด A'],['🌱'+fmt(dg.filter(g=>g.vc.roles.includes('up')).length)+' 🏭'+fmt(dg.filter(g=>g.vc.roles.includes('mid')).length)+' 🚚'+fmt(dg.filter(g=>g.vc.roles.includes('down')).length),'ต้น·กลาง·ปลายน้ำ'],[fmt(dg.reduce((a,g)=>a+(g.people||g.members||0),0)),'คน']].map(x=>'<div class="kpi"><b style="font-size:1.25rem">'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
+      bars(CATS.map(c=>({key:c,label:(CAT_IC[c]||'')+' '+c,total:dp.filter(p=>p.cat===c).length,parts:[{t:c,v:dp.filter(p=>p.cat===c).length,col:CAT_COL[c]||'#94a3b8'}]})),dp.length,'c',true)+
+      '<h2 style="margin-top:12px">⭐ ผลิตภัณฑ์เด่น</h2><div class="grid">'+top.map(p=>'<button class="pcard" data-p="'+esc(p.k)+'"><div class="ph">'+(imgTag(p)||(CAT_IC[p.cat]||'📦'))+'<span class="grade g-'+esc(p.grade)+'">'+esc(p.grade)+'</span></div><div class="bd"><div class="nm">'+esc(p.name)+'</div><div class="gp">'+esc(p.group)+'</div></div></button>').join('')+'</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" data-go2="pr">🛍️ ดูผลิตภัณฑ์ทั้งหมด ('+fmt(dp.length)+')</button><button class="btn" data-go2="gr">🏠 ดูกลุ่มทั้งหมด ('+fmt(dg.length)+')</button></div>'+
+      (Object.keys(tam).length?'<h2 style="margin-top:14px">🏘️ กลุ่มรายตำบล</h2><div class="chips">'+Object.entries(tam).sort((a,b)=>b[1]-a[1]).map(([t,n])=>'<button class="chip" data-tam="'+esc(t)+'">ต.'+esc(t)+' · '+n+'</button>').join('')+'</div>':'')+
+      '</div>';
+  } else {
+    h += '<div class="sec"><h2>🏆 อันดับอำเภอ · '+esc(M.t)+'</h2><div class="tbl" style="max-height:none"><table class="rank"><thead><tr><th>#</th><th>อำเภอ</th><th class="n">'+esc(M.t.replace(/^\S+\s/,''))+'</th><th class="n">สัดส่วน</th></tr></thead><tbody>'+
+      DISTS.slice().sort((a,b)=>val[b]-val[a]).map((d,i)=>'<tr data-dist="'+esc(d)+'"><td>'+(i+1)+'</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+scale(val[d],max)+';margin-right:6px;vertical-align:-1px"></span>'+esc(d)+'</td><td class="n">'+esc(show(val[d]))+'</td><td class="n">'+(total?Math.round(val[d]/total*100):0)+'%</td></tr>').join('')+
+      '</tbody><tfoot><tr><th></th><th>รวมทั้งจังหวัด</th><th class="n">'+esc(show(total))+'</th><th class="n">100%</th></tr></tfoot></table></div></div>';
+  }
+  $('#v-mp').innerHTML = h + '</div></div>';
+}
+$('#v-mp').addEventListener('click',e=>{
+  const mt=e.target.closest('[data-mt]'); if(mt){ S.mt=mt.dataset.mt; renderMap(); return; }
+  const d=e.target.closest('[data-dist]'); if(d){ setF('d', S.d===d.dataset.dist?'':d.dataset.dist); return; }
+  if(e.target.closest('[data-clrd]')){ setF('d',''); return; }
+  const p=e.target.closest('[data-p]'); if(p){ openP(p.dataset.p); return; }
+  const g2=e.target.closest('[data-go2]'); if(g2){ setTab(g2.dataset.go2); return; }
+  const tm=e.target.closest('[data-tam]'); if(tm){ setF('q',tm.dataset.tam); setTab('gr'); return; }
+  const r=e.target.closest('.row[data-k]'); if(r && r.dataset.on==='c'){ setF('c', S.c===r.dataset.k?'':r.dataset.k); }
+});
+
+// ---------- CSV ----------
+function download(name, rows){
+  const csv='﻿'+rows.map(r=>r.map(v=>{v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function csvProducts(){ download('OTOP สงขลา - ผลิตภัณฑ์.csv',[['อำเภอ','ตำบล','ประเภท','ประเภทย่อย','ผลิตภัณฑ์','เกรด','กลุ่ม/กิจการ','ลักษณะเด่น/ภูมิปัญญาไทย','ประโยชน์ใช้สอย','ราคา','หน่วย','บทบาท (AI)']].concat(P.filter(pMatch).map(p=>[p.district,p.tambon,p.cat,p.sub,p.name,p.grade,p.group,p.feature,p.benefit,p.price||'',p.saleUnit,ROLE[p.vc].t]))); }
+function csvGroups(){ download('OTOP สงขลา - กลุ่มผู้ประกอบการ.csv',[['อำเภอ','ตำบล','ชื่อกลุ่ม/กิจการ','ลักษณะ','ประธาน/เจ้าของ','โทร','Facebook','LINE','อีเมล','เว็บไซต์','TikTok','Instagram','YouTube','Shopee','Lazada','ที่อยู่','จำนวนผลิตภัณฑ์','บทบาทในห่วงโซ่ (AI)','กลุ่มที่เชื่อมโยงได้ (AI)']].concat(G.filter(gMatch).map(g=>{const c=g.contact; return [g.district,g.tambon,g.name,g.kind,g.head,g.phones.join(' / ')].concat(['facebook','line','email','web','tiktok','instagram','youtube','shopee','lazada'].map(k2=>(c[k2]||{}).t||'')).concat([g.addr,(PBY[g.k]||[]).length,g.vc.roles.map(r=>ROLE[r].t).join(' · '),g.vc.links.map(L=>LINK[L.t].t+' '+((GBY[L.g]||{}).name||'')).join(' | ')]);}))); }
+
+// ---------- ขนาดตัวอักษร ----------
+const FS=[15,17,19,21]; let fi=Math.max(0,FS.indexOf(+localStorage.getItem('otop-fs')||17));
+function applyFs(){ document.documentElement.style.setProperty('--fs',FS[fi]+'px'); localStorage.setItem('otop-fs',FS[fi]); }
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{fi=Math.min(FS.length-1,Math.max(0,fi+ +b.dataset.fs)); applyFs();}));
+applyFs();
+
+function render(){ activeChips(); ({ov:renderOv,mp:renderMap,pr:renderPr,gr:renderGr,sc:renderSc})[S.tab](); }
+$('#sub').textContent = (D.scope?'เฉพาะ อ.'+D.scope+' · ':'')+'ผู้ประกอบการ '+fmt(G.length)+' กลุ่ม · ผลิตภัณฑ์ '+fmt(P.length)+' รายการ · '+D.filter+' · ดึงข้อมูล '+(D.pulled||D.built);
+$('#foot').innerHTML = 'ที่มา: '+esc(D.source)+' · ดึงเมื่อ '+esc(D.pulled)+' · สร้างแดชบอร์ด '+esc(D.built)+'<br>สำนักงานพัฒนาชุมชนจังหวัดสงขลา · ข้อมูลภายใน ห้ามเผยแพร่';
+window.addEventListener('hashchange',()=>{const t=(location.hash||'').slice(1); if(TABS.includes(t)&&t!==S.tab) setTab(t,false);});
+const h0=(location.hash||'').slice(1); setTab(TABS.includes(h0)?h0:'ov', false);
+}
+
+// ---------- โหลดข้อมูล (d_otop: ตรวจ token + สิทธิ์อำเภอที่เซิร์ฟเวอร์) ----------
+(function(){
+  const OTOP_IMG = 'https://nuttasittong.github.io/hook-clear/img/otop/';
+  const sub = document.getElementById('sub');
+  const back = document.getElementById('back');
+  back.href = window.HK_API ? 'staff.html' : BOOT.web + '?t=' + encodeURIComponent(BOOT.token) + '&app=data';
+  function expired(){
+    document.querySelector('main').innerHTML = '<div class="sec" style="text-align:center;margin-top:30px"><div style="font-size:48px">🔒</div><h2 style="justify-content:center">ลิงก์หมดอายุหรือไม่ถูกต้อง</h2><p>เปิดใหม่จาก LINE OA ของสำนักงาน: พิมพ์ <b>แดชบอร์ด</b> แล้วกดปุ่ม 🛍️ OTOP</p></div>';
+    sub.textContent = 'ต้องเปิดจากลิงก์ส่วนตัวใน LINE';
+  }
+  function call(args){
+    if (window.HK_API) {
+      return fetch(window.HK_API + '?api=staff', { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ t: BOOT.token, action: 'd_otop', args: args }) })
+        .then(r => { if (!r.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (' + r.status + ')'); return r.json(); });
+    }
+    return new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error(e && e.message || e))).api(BOOT.token, 'd_otop', args));
+  }
+  async function gunzip(b64){
+    const bin = atob(b64), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const st = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(st).text());
+  }
+  if (!BOOT.token) { expired(); return; }
+  const canGz = typeof DecompressionStream === 'function';
+  call({ raw: !canGz }).then(async r => {
+    if (!r || !r.ok) { if (r && r.expired) return expired(); throw new Error(r ? r.error : 'ไม่ทราบสาเหตุ'); }
+    const D = r.data.data || await gunzip(r.data.gz);
+    D.scope = r.data.district || '';
+    D.products.forEach(p => { if (p.img) p.img = OTOP_IMG + String(p.img).replace(/^img\//, ''); });
+    otopMain(D);
+  }).catch(e => { sub.textContent = '⚠️ โหลดข้อมูลไม่สำเร็จ: ' + e.message; });
+})();
+</script>
+</body>
+</html>
