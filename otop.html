@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>แดชบอร์ด OTOP จังหวัดสงขลา (เจ้าหน้าที่)</title>
+<title>แดชบอร์ด OTOP จังหวัดสงขลา</title>
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +70,7 @@ main{max-width:1200px;margin:0 auto;padding:14px}
 .gcard{background:var(--card);border-radius:var(--r);padding:12px 14px;box-shadow:0 1px 3px #0001;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
 .gcard .nm{font-weight:700;cursor:pointer;color:var(--navy)}
 .gcard .meta{color:var(--mute);font-size:.86rem}
+.warn.info{background:#eef4ff;border-color:#c9d8ff;color:#16307a}
 .contacts{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
 .cbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:.88rem;min-height:40px}
 .cbtn:hover{border-color:var(--navy)}
@@ -174,7 +175,7 @@ footer{color:var(--mute);font-size:.82rem;text-align:center;padding:20px 10px 40
   </nav>
 </header>
 <main>
-  <div class="warn">🔒 ข้อมูลภายใน สพจ.สงขลา — มีชื่อและเบอร์โทรของผู้ประกอบการ (ข้อมูลส่วนบุคคลตาม PDPA) ใช้เพื่อการทำงานเท่านั้น ห้ามส่งต่อหรือเผยแพร่สาธารณะ</div>
+  <div class="warn" hidden>🔒 ข้อมูลภายใน สพจ.สงขลา — มีชื่อและเบอร์โทรของผู้ประกอบการ (ข้อมูลส่วนบุคคลตาม PDPA) ใช้เพื่อการทำงานเท่านั้น ห้ามส่งต่อหรือเผยแพร่สาธารณะ</div>
   <div class="filters" id="filters">
     <select id="f-d" aria-label="อำเภอ"></select>
     <select id="f-c" aria-label="ประเภท"></select>
@@ -323,6 +324,7 @@ $('#v-pr').addEventListener('click',e=>{
 // ---------- กลุ่ม ----------
 const C_IC = {facebook:'📘 Facebook',line:'💬 LINE',instagram:'📷 Instagram',tiktok:'🎵 TikTok',youtube:'▶️ YouTube',twitter:'𝕏',email:'✉️',web:'🌐',shopee:'🛒 Shopee',lazada:'🛒 Lazada',other:'📢'};
 function contactBtns(g, full){
+  if (D.pub) { const ph = (D.offices||{})[g.district]; return (g.phones||[]).map(p=>'<a class="cbtn tel" href="tel:'+esc(p.replace(/-/g,''))+'">📞 '+esc(p)+'</a>').join('') + (ph ? '<a class="cbtn" href="tel:'+esc(String(ph).split(/[,/]/)[0].replace(/[^\d]/g,''))+'" title="สอบถาม/ติดต่อกลุ่มผ่านสำนักงานพัฒนาชุมชนอำเภอ">🏢 พช.อ.'+esc(g.district)+' '+esc(ph)+'</a>' : ''); }
   let h = (g.phones||[]).map(ph=>'<a class="cbtn tel" href="tel:'+esc(ph.replace(/-/g,''))+'">📞 '+esc(ph)+'</a>').join('');
   Object.entries(g.contact||{}).forEach(([k2,c])=>{
     const lab = (C_IC[k2]||k2) + (full||['email','web','other','twitter'].includes(k2) ? ' '+c.t : '');
@@ -335,7 +337,7 @@ function renderGr(){
   let h = '<div class="sec" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">พบ '+fmt(gs.length)+' กลุ่ม/ผู้ประกอบการ</b><button class="btn" data-csv="gr">⬇️ CSV ตามตัวกรอง</button></div>';
   if(!gs.length){ $('#v-gr').innerHTML = h+'<div class="empty">ไม่พบกลุ่มตามตัวกรอง</div>'; return; }
   h += '<div class="list">'+gs.slice(0,S.limG).map(g=>{ const ps=(PBY[g.k]||[]);
-    return '<div class="gcard"><div><div class="nm" data-g="'+esc(g.k)+'">'+esc(g.name||'(ไม่มีชื่อกลุ่ม)')+'</div><div class="meta">'+esc(g.kind)+' · '+esc(g.head)+' · ต.'+esc(g.tambon)+' อ.'+esc(g.district)+'</div><div>'+roleBadges(g)+(g.vc.links.length?' <button class="chip sm" data-g="'+esc(g.k)+'">🤝 เชื่อมได้ '+g.vc.links.length+' กลุ่ม</button>':'')+'</div></div>'+
+    return '<div class="gcard"><div><div class="nm" data-g="'+esc(g.k)+'">'+esc(g.name||'(ไม่มีชื่อกลุ่ม)')+'</div><div class="meta">'+esc(g.kind)+(g.head?' · '+esc(g.head):'')+' · ต.'+esc(g.tambon)+' อ.'+esc(g.district)+'</div><div>'+roleBadges(g)+(g.vc.links.length?' <button class="chip sm" data-g="'+esc(g.k)+'">🤝 เชื่อมได้ '+g.vc.links.length+' กลุ่ม</button>':'')+'</div></div>'+
       '<div class="meta" style="text-align:right">'+fmt(ps.length)+' ผลิตภัณฑ์'+(ps.some(p=>p.grade==='A')?'<br><span class="grade g-A">A</span>':'')+'</div>'+
       '<div class="contacts">'+contactBtns(g)+'</div>'+
       (ps.length?'<div class="thumbs" style="grid-column:1/-1">'+ps.slice(0,10).map(p=>p.img?'<img loading="lazy" src="'+esc(p.img)+'" data-p="'+esc(p.k)+'" title="'+esc(p.name)+'" alt="">':'<div class="nop" data-p="'+esc(p.k)+'" title="'+esc(p.name)+'"></div>').join('')+'</div>':'')+'</div>';}).join('')+'</div>';
@@ -431,7 +433,7 @@ function openP(k){
         ['มาตรฐาน',esc(p.quality.join(' · '))],['กลุ่มศักยภาพ',esc(p.potential)],['กลุ่มการพัฒนา',esc(p.develop)],['กลุ่มการตลาด',esc(p.market.join(' · '))],['กลุ่มการผลิต',esc(p.produce)],
         ['กำลังผลิต/เดือน',p.capMonth?fmt(p.capMonth):''],['บรรจุภัณฑ์',p.pack?('มี'+(p.packMat?' · '+esc(p.packMat):'')):''],['ทรัพย์สินทางปัญญา',esc(p.ip.join(' · '))],
         ['รางวัล',p.award?'มี':''],['เข้าร่วมโครงการ',p.project?'มี':''],['ปีจดทะเบียน',esc(p.year)],['พื้นที่','ต.'+esc(p.tambon)+' อ.'+esc(p.district)]])+
-    (g?'<div class="box" style="white-space:normal"><h4>🏠 <a href="#" data-g="'+esc(g.k)+'">'+esc(g.name)+'</a></h4><div class="note">'+esc(g.kind)+' · '+esc(g.head)+'</div><div class="contacts" style="margin-top:6px">'+contactBtns(g,true)+'</div>'+
+    (g?'<div class="box" style="white-space:normal"><h4>🏠 <a href="#" data-g="'+esc(g.k)+'">'+esc(g.name)+'</a></h4><div class="note">'+esc(g.kind)+(g.head?' · '+esc(g.head):'')+'</div><div class="contacts" style="margin-top:6px">'+contactBtns(g,true)+'</div>'+
       (g.vc.links.length?'<button class="btn" style="margin-top:8px" data-g="'+esc(g.k)+'">🤝 ดูกลุ่มที่เชื่อมโยงได้ ('+g.vc.links.length+')</button>':'')+'</div>':'<div class="box">ไม่พบข้อมูลกลุ่มเจ้าของในรายการที่อนุมัติแล้ว</div>'));
 }
 function openG(k){
@@ -517,7 +519,8 @@ function download(name, rows){
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function csvProducts(){ download('OTOP สงขลา - ผลิตภัณฑ์.csv',[['อำเภอ','ตำบล','ประเภท','ประเภทย่อย','ผลิตภัณฑ์','เกรด','กลุ่ม/กิจการ','ลักษณะเด่น/ภูมิปัญญาไทย','ประโยชน์ใช้สอย','ราคา','หน่วย','บทบาท (AI)']].concat(P.filter(pMatch).map(p=>[p.district,p.tambon,p.cat,p.sub,p.name,p.grade,p.group,p.feature,p.benefit,p.price||'',p.saleUnit,ROLE[p.vc].t]))); }
-function csvGroups(){ download('OTOP สงขลา - กลุ่มผู้ประกอบการ.csv',[['อำเภอ','ตำบล','ชื่อกลุ่ม/กิจการ','ลักษณะ','ประธาน/เจ้าของ','โทร','Facebook','LINE','อีเมล','เว็บไซต์','TikTok','Instagram','YouTube','Shopee','Lazada','ที่อยู่','จำนวนผลิตภัณฑ์','บทบาทในห่วงโซ่ (AI)','กลุ่มที่เชื่อมโยงได้ (AI)']].concat(G.filter(gMatch).map(g=>{const c=g.contact; return [g.district,g.tambon,g.name,g.kind,g.head,g.phones.join(' / ')].concat(['facebook','line','email','web','tiktok','instagram','youtube','shopee','lazada'].map(k2=>(c[k2]||{}).t||'')).concat([g.addr,(PBY[g.k]||[]).length,g.vc.roles.map(r=>ROLE[r].t).join(' · '),g.vc.links.map(L=>LINK[L.t].t+' '+((GBY[L.g]||{}).name||'')).join(' | ')]);}))); }
+function csvGroups(){ if (D.pub) return download('OTOP สงขลา - กลุ่มผู้ประกอบการ.csv',[['อำเภอ','ตำบล','ชื่อกลุ่ม/กิจการ','ลักษณะ','โทร','จำนวนผลิตภัณฑ์','บทบาทในห่วงโซ่ (AI)','กลุ่มที่เชื่อมโยงได้ (AI)']].concat(G.filter(gMatch).map(g=>[g.district,g.tambon,g.name,g.kind,(g.phones||[]).join(' / '),(PBY[g.k]||[]).length,g.vc.roles.map(r=>ROLE[r].t).join(' · '),g.vc.links.map(L=>LINK[L.t].t+' '+((GBY[L.g]||{}).name||'')).join(' | ')])));
+  download('OTOP สงขลา - กลุ่มผู้ประกอบการ.csv',[['อำเภอ','ตำบล','ชื่อกลุ่ม/กิจการ','ลักษณะ','ประธาน/เจ้าของ','โทร','Facebook','LINE','อีเมล','เว็บไซต์','TikTok','Instagram','YouTube','Shopee','Lazada','ที่อยู่','จำนวนผลิตภัณฑ์','บทบาทในห่วงโซ่ (AI)','กลุ่มที่เชื่อมโยงได้ (AI)']].concat(G.filter(gMatch).map(g=>{const c=g.contact; return [g.district,g.tambon,g.name,g.kind,g.head,g.phones.join(' / ')].concat(['facebook','line','email','web','tiktok','instagram','youtube','shopee','lazada'].map(k2=>(c[k2]||{}).t||'')).concat([g.addr,(PBY[g.k]||[]).length,g.vc.roles.map(r=>ROLE[r].t).join(' · '),g.vc.links.map(L=>LINK[L.t].t+' '+((GBY[L.g]||{}).name||'')).join(' | ')]);}))); }
 
 // ---------- ขนาดตัวอักษร ----------
 const FS=[15,17,19,21]; let fi=Math.max(0,FS.indexOf(+localStorage.getItem('otop-fs')||17));
@@ -527,7 +530,14 @@ applyFs();
 
 function render(){ activeChips(); ({ov:renderOv,mp:renderMap,pr:renderPr,gr:renderGr,sc:renderSc})[S.tab](); }
 $('#sub').textContent = (D.scope?'เฉพาะ อ.'+D.scope+' · ':'')+'ผู้ประกอบการ '+fmt(G.length)+' กลุ่ม · ผลิตภัณฑ์ '+fmt(P.length)+' รายการ · '+D.filter+' · ดึงข้อมูล '+(D.pulled||D.built);
-$('#foot').innerHTML = 'ที่มา: '+esc(D.source)+' · ดึงเมื่อ '+esc(D.pulled)+' · สร้างแดชบอร์ด '+esc(D.built)+'<br>สำนักงานพัฒนาชุมชนจังหวัดสงขลา · ข้อมูลภายใน ห้ามเผยแพร่';
+$('#foot').innerHTML = 'ที่มา: '+esc(D.source)+' · ดึงเมื่อ '+esc(D.pulled)+' · สร้างแดชบอร์ด '+esc(D.built)+'<br>สำนักงานพัฒนาชุมชนจังหวัดสงขลา · '+(D.pub?'ข้อมูลกลุ่ม/ผลิตภัณฑ์ที่ได้รับอนุมัติ · เบอร์โทรสำหรับติดต่อซื้อสินค้า':'ข้อมูลภายใน ห้ามเผยแพร่');
+$('.warn').hidden = false;
+if (D.pub) {
+  document.title = 'แดชบอร์ด OTOP จังหวัดสงขลา';
+  $('.warn').className = 'warn info';
+  $('.warn').innerHTML = (D.expiredNote ? '🔒 ลิงก์ส่วนตัวหมดอายุ — แสดงแบบประชาชน (ขอลิงก์ใหม่: พิมพ์ <b>OTOP</b> ใน LINE)<br>' : '')
+    + '🛍️ ผลิตภัณฑ์ OTOP จังหวัดสงขลาที่ได้รับอนุมัติในระบบ otop2 กรมการพัฒนาชุมชน · สนใจสั่งซื้อ กดปุ่ม 📞 โทรหากลุ่มได้โดยตรง · สอบถามเพิ่มเติม 🏢 พช.อำเภอ หรือ OTOP One Stop Service โทร <a href="tel:074311674">074-311674</a>';
+}
 window.addEventListener('hashchange',()=>{const t=(location.hash||'').slice(1); if(TABS.includes(t)&&t!==S.tab) setTab(t,false);});
 const h0=(location.hash||'').slice(1); setTab(TABS.includes(h0)?h0:'ov', false);
 }
@@ -537,9 +547,13 @@ const h0=(location.hash||'').slice(1); setTab(TABS.includes(h0)?h0:'ov', false);
   const OTOP_IMG = 'https://nuttasittong.github.io/hook-clear/img/otop/';
   const sub = document.getElementById('sub');
   const back = document.getElementById('back');
-  back.href = window.HK_API ? 'staff.html' : BOOT.web + '?t=' + encodeURIComponent(BOOT.token) + '&app=data';
+  function setBack(pub){
+    if (pub) { back.textContent = '◀ หน้าแรก'; back.href = window.HK_API ? './' : (BOOT.home || BOOT.web + '?app=public'); }
+    else back.href = window.HK_API ? 'staff.html' : BOOT.web + '?t=' + encodeURIComponent(BOOT.token) + '&app=data';
+  }
+  setBack(!BOOT.token);
   function expired(){
-    document.querySelector('main').innerHTML = '<div class="sec" style="text-align:center;margin-top:30px"><div style="font-size:48px">🔒</div><h2 style="justify-content:center">ลิงก์หมดอายุหรือไม่ถูกต้อง</h2><p>เปิดใหม่จาก LINE OA ของสำนักงาน: พิมพ์ <b>แดชบอร์ด</b> แล้วกดปุ่ม 🛍️ OTOP</p></div>';
+    document.querySelector('main').innerHTML = '<div class="sec" style="text-align:center;margin-top:30px"><div style="font-size:48px">🔒</div><h2 style="justify-content:center">ลิงก์หมดอายุหรือไม่ถูกต้อง</h2><p>เจ้าหน้าที่: เปิดใหม่จาก LINE OA ของสำนักงาน พิมพ์ <b>OTOP</b> แล้วกดปุ่ม 🛍️ เปิดแดชบอร์ด OTOP</p></div>';
     sub.textContent = 'ต้องเปิดจากลิงก์ส่วนตัวใน LINE';
   }
   function call(args){
@@ -556,15 +570,33 @@ const h0=(location.hash||'').slice(1); setTab(TABS.includes(h0)?h0:'ov', false);
     const st = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
     return JSON.parse(await new Response(st).text());
   }
-  if (!BOOT.token) { expired(); return; }
   const canGz = typeof DecompressionStream === 'function';
-  call({ raw: !canGz }).then(async r => {
-    if (!r || !r.ok) { if (r && r.expired) return expired(); throw new Error(r ? r.error : 'ไม่ทราบสาเหตุ'); }
+  function callPublic(){
+    if (window.HK_API) return fetch(window.HK_API + '?api=otop' + (canGz ? '' : '&raw=1'), { redirect: 'follow' })
+      .then(r => { if (!r.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (' + r.status + ')'); return r.json(); });
+    return new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error(e && e.message || e))).otopPublicData(!canGz));
+  }
+  async function start(r, expiredNote){
     const D = r.data.data || await gunzip(r.data.gz);
     D.scope = r.data.district || '';
+    if (r.data.pub) { D.pub = true; D.offices = r.data.offices || {}; D.expiredNote = !!expiredNote; }
     D.products.forEach(p => { if (p.img) p.img = OTOP_IMG + String(p.img).replace(/^img\//, ''); });
     otopMain(D);
-  }).catch(e => { sub.textContent = '⚠️ โหลดข้อมูลไม่สำเร็จ: ' + e.message; });
+  }
+  function loadPublic(expiredNote){
+    setBack(true);
+    sub.textContent = 'กำลังโหลด…';
+    return callPublic().then(r => {
+      if (!r || !r.ok) { if (r && r.off) return expired(); throw new Error(r ? r.error : 'ไม่ทราบสาเหตุ'); }
+      return start(r, expiredNote);
+    });
+  }
+  const fail = e => { sub.textContent = '⚠️ โหลดข้อมูลไม่สำเร็จ: ' + e.message; };
+  if (!BOOT.token) { loadPublic(!!BOOT.expired).catch(fail); return; }
+  call({ raw: !canGz }).then(async r => {
+    if (!r || !r.ok) { if (r && r.expired) return loadPublic(true).catch(expired); throw new Error(r ? r.error : 'ไม่ทราบสาเหตุ'); }
+    return start(r);
+  }).catch(fail);
 })();
 </script>
 </body>
