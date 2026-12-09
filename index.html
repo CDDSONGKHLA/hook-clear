@@ -240,6 +240,7 @@
   .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 128px; padding: 14px 10px;
     background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c, var(--brand)); border-radius: 20px; box-shadow: var(--shadow);
     color: var(--text); cursor: pointer; font: inherit; text-align: center; transition: transform .12s, box-shadow .12s; }
+  a.tile { text-decoration: none; }
   .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
   .tile:active { transform: scale(.97); }
   .tile .ic { font-size: 2.5rem; line-height: 1.1; }
@@ -996,7 +997,7 @@ function main(D) { // D = ข้อมูลสาธารณะ (ฝังจ�
   var groups = (D.svcGroups || []).filter(function (g) { return D.services.some(function (s) { return s.group === g.key; }); });
   var TILES = [
     ['services', '🧭', 'บริการ พช.', groups.length + ' หมวด', '#2563EB'],
-    J.length ? ['jpt', '📊', 'ข้อมูล จปฐ.', 'กราฟ · แผนที่', '#0891B2'] : null,
+    D.jptUrl ? ['jpt', '📊', 'ข้อมูล จปฐ.', 'แดชบอร์ด ปี ' + ((D.jptHead || {}).year || ''), '#0891B2', D.jptUrl] : J.length ? ['jpt', '📊', 'ข้อมูล จปฐ.', 'กราฟ · แผนที่', '#0891B2'] : null,
     ['projects', '🔍', 'เคลียร์โครงการ', 'งบประมาณ', '#7C3AED'],
     K.length ? ['knn', '🌾', 'เที่ยวโคก หนอง นา', K.length + ' อำเภอ', '#16A34A'] : null,
     ['districts', '📍', 'ติดต่ออำเภอ', D.districts.length + ' อำเภอ', '#E11D48'],
@@ -1016,6 +1017,7 @@ function main(D) { // D = ข้อมูลสาธารณะ (ฝังจ�
   }
   html += '<div class="home-grid">' + TILES.map(function (t) {
     var pic = ART[t[0]] ? '<img class="hk-mascot art' + (t[0] === 'jpt' ? ' box' : '') + '" src="' + IMG + ART[t[0]] + '.webp" alt="" onerror="this.nextElementSibling.hidden=false;this.remove()">' : '';
+    if (t[5]) return '<a class="tile" href="' + esc(t[5]) + '" style="--c:' + t[4] + '">' + pic + '<span class="ic" aria-hidden="true"' + (pic ? ' hidden' : '') + '>' + t[1] + '</span><b>' + t[2] + '</b><small>' + esc(t[3]) + '</small></a>';
     return '<button type="button" class="tile" data-go="' + t[0] + '" style="--c:' + t[4] + '">' + pic + '<span class="ic" aria-hidden="true"' + (pic ? ' hidden' : '') + '>' + t[1] + '</span><b>' + t[2] + '</b><small>' + esc(t[3]) + '</small></button>';
   }).join('') + '</div>';
   html += '<div class="quick">' + linkBtn('tel:' + TEL, '📞 โทรสำนักงาน 074-311674')
@@ -1039,6 +1041,8 @@ function main(D) { // D = ข้อมูลสาธารณะ (ฝังจ�
     });
     var fyJ = J.map(function (x) { return Number(x.fy) || 0; }).reduce(function (a, b) { return Math.max(a, b); }, 0);
     html += view('jpt', '📊 ข้อมูล จปฐ. สงขลา', (fyJ ? 'ปี ' + fyJ + ' · ' : '') + 'ตัวเลขรวม ไม่มีข้อมูลรายบุคคล · แตะหัวข้อเพื่อดูกราฟ',
+      (D.jptUrl ? '<div class="card"><h3>📊 แดชบอร์ด จปฐ. จังหวัดสงขลา ปี ' + esc((D.jptHead || {}).year || '') + '</h3><p class="lead">ตัวชี้วัด 38 ข้อ · แผนที่ 16 อำเภอ · ประชากร · รายได้ หนี้ เงินออม · ดูง่าย ตัวอักษรใหญ่</p><div class="btns">' + linkBtn(D.jptUrl, '📊 เปิดแดชบอร์ด จปฐ.') + '</div></div>' : '') +
+      (D.kccUrl ? '<div class="card"><h3>🏘️ แดชบอร์ด กชช.2ค จังหวัดสงขลา ปี ' + esc((D.kccHead || {}).year || '') + '</h3><p class="lead">ข้อมูลพื้นฐานระดับหมู่บ้าน ' + esc(((D.kccHead || {}).vil || 0).toLocaleString('th-TH')) + ' หมู่บ้าน · ระดับการพัฒนา · ตัวชี้วัด 44 ข้อ · แผนที่ 16 อำเภอ</p><div class="btns">' + linkBtn(D.kccUrl, '🏘️ เปิดแดชบอร์ด กชช.2ค') + '</div></div>' : '') +
       '<div id="jpt-tabs">' + jGroups.map(function (g) {
         return '<div class="jpt-tabs"><span class="jpt-tg">' + esc(g.name) + '</span>' + g.items.join('') + '</div>';
       }).join('') + '</div><div class="card wide" id="jpt-body"></div>');
@@ -1121,6 +1125,8 @@ function main(D) { // D = ข้อมูลสาธารณะ (ฝังจ�
     var gArt = { product: 'm-thai', model: 'm-knn', people: 'm-owl-cheer', fund: 'm-heart', data: 'm-search2', poverty: 'm-help' }[g.key];
     $('#svc-list').innerHTML = '<div class="vhead"><h2 style="font-size:1.2rem">' + g.emoji + ' ' + esc(g.name) + '</h2>'
       + (gArt ? '<img class="hk-mascot" src="' + IMG + gArt + '.webp" alt="" loading="lazy" onerror="this.remove()" style="height:84px">' : '') + '</div>'
+      + (g.key === 'data' && (D.jptUrl || D.kccUrl) ? '<div class="card"><h3>📊 แดชบอร์ดข้อมูลชุมชน สงขลา</h3><p class="lead">ตัวเลขรวมทั้งจังหวัดและ 16 อำเภอ ดูง่าย ตัวอักษรใหญ่</p><div class="btns">'
+        + (D.jptUrl ? linkBtn(D.jptUrl, '📊 จปฐ. ปี ' + esc((D.jptHead || {}).year || '')) : '') + (D.kccUrl ? linkBtn(D.kccUrl, '🏘️ กชช.2ค ปี ' + esc((D.kccHead || {}).year || '')) : '') + '</div></div>' : '')
       + (g.key === 'product' && D.otopUrl ? '<div class="card"><h3>🛍️ แดชบอร์ด OTOP สงขลา</h3><p class="lead">ผลิตภัณฑ์ OTOP ที่ได้รับอนุมัติ พร้อมภาพ · แผนที่ 16 อำเภอ · กลุ่มผู้ประกอบการ · ห่วงโซ่อุปทาน</p><div class="btns">' + linkBtn(D.otopUrl, '🛍️ เปิดแดชบอร์ด OTOP') + '</div></div>' : '')
       + D.services.filter(function (s) { return s.group === g.key; }).map(function (s) { return acc(s, { color: g.color, contact: true }); }).join('');
   }
