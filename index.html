@@ -998,7 +998,6 @@ function main(D) { // D = ข้อมูลสาธารณะ (ฝังจ�
   var TILES = [
     ['services', '🧭', 'บริการ พช.', groups.length + ' หมวด', '#2563EB'],
     D.jptUrl ? ['jpt', '📊', 'ข้อมูล จปฐ.', 'แดชบอร์ด ปี ' + ((D.jptHead || {}).year || ''), '#0891B2', D.jptUrl] : J.length ? ['jpt', '📊', 'ข้อมูล จปฐ.', 'กราฟ · แผนที่', '#0891B2'] : null,
-    D.mydistUrl ? ['mydist', '🏠', 'อำเภอของฉัน', 'อ่านง่าย · ภัยพิบัติ', '#0F8A7E', D.mydistUrl] : null, // v45
     ['projects', '🔍', 'เคลียร์โครงการ', 'งบประมาณ', '#7C3AED'],
     K.length ? ['knn', '🌾', 'เที่ยวโคก หนอง นา', K.length + ' อำเภอ', '#16A34A'] : null,
     ['districts', '📍', 'ติดต่ออำเภอ', D.districts.length + ' อำเภอ', '#E11D48'],

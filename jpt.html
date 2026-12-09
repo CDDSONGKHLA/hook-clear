@@ -30,6 +30,10 @@ main{max-width:1150px;margin:0 auto;padding:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .filters select{flex:1;min-width:200px;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff;font-weight:600}
 .filters .lab{font-weight:700;color:var(--navy)}
+.mybtn{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:8px 16px;border-radius:14px;background:#0F8A7E;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.mybtn small{font-weight:400;opacity:.9}
+.mybtn:hover{filter:brightness(1.08)}
+@media (max-width:600px){.mybtn{flex:1 1 100%;justify-content:center}}
 .note{color:var(--mute);font-size:.88rem}
 .tr{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
 .tr.up{background:#fde2e2;color:#b91c1c}.tr.dn{background:#dcfce7;color:#15803d}.tr.eq{background:var(--line,#e5e7eb);color:var(--mute)}
@@ -149,6 +153,7 @@ footer{color:var(--mute);font-size:.82rem;text-align:center;padding:20px 10px 40
   <div class="filters">
     <span class="lab">📍 ดูข้อมูล</span>
     <select id="f-d" aria-label="เลือกอำเภอ"></select>
+    <a class="mybtn" id="mylink" href="#" target="_top">🏠 อำเภอของฉัน <small>อ่านง่าย · แบบทดสอบ · ภัยพิบัติ</small></a>
   </div>
   <section id="v-ov"></section>
   <section id="v-ind" hidden></section>
@@ -393,7 +398,9 @@ function renderHm(){
 // ---------- ควบคุม ----------
 const TABS = ['ov', 'ind', 'mp', 'pp', 'ec', 'hm'];
 const R = { ov: renderOv, ind: renderInd, mp: renderMap, pp: renderPp, ec: renderEc, hm: renderHm };
-function render(){ R[S.tab](); }
+function myHref(){ const a = document.getElementById('mylink'); if (!a) return; const d = S.d ? encodeURIComponent(S.d) : '';
+  a.href = window.HK_API ? 'mydist.html' + (d ? '#me&d=' + d : '') : BOOT.web + '?app=mydist' + (d ? '&d=' + d : ''); }
+function render(){ R[S.tab](); myHref(); }
 function setTab(t, push){ S.tab = t; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); TABS.forEach(x => { $('#v-' + x).hidden = x !== t; });
   if (push !== false) history.replaceState(null, '', '#' + t + (S.d ? '-' + encodeURIComponent(S.d) : '')); render(); window.scrollTo({ top: 0 }); }
 function setD(d){ S.d = DISTS.includes(d) ? d : ''; $('#f-d').value = S.d; history.replaceState(null, '', '#' + S.tab + (S.d ? '-' + encodeURIComponent(S.d) : '')); render(); }
