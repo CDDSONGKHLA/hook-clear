@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /staff.html
 Disallow: /otop.html
+Disallow: /insight.html
 Disallow: /img/otop/

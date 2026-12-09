@@ -1795,14 +1795,16 @@ var HK = (function () {
     }
     (S.services || []).forEach(g => q.push(['g-' + g.key, g.emoji, g.name, g.sub || '', g.color, '']));
     q.push(['otop', '🛍️', 'แดชบอร์ด OTOP', 'กลุ่ม · สินค้า · แผนที่ · ห่วงโซ่ (AI)', '#C2410C', '']);
+    q.push(['insight', '🎯', 'วิเคราะห์ชี้เป้า', 'จปฐ. + กชช.2ค · อำเภอ · หมู่บ้านที่ควรยกระดับ', '#0e5a7a', '']);
     q.push(['all', '📂', 'ทุกแท็บข้อมูล', 'ดูตามหมวดงาน · ' + S.modules.length + ' แท็บ', '#475569', '']);
     q.push(['v:entry', '➕', 'บันทึกข้อมูล', 'กรอกทีละรายการ / นำเข้าไฟล์', '#0B2A78', '']);
     if (S.ai) q.push(['v:ask', '🤖', 'ถาม AI', 'ถามเป็นภาษาธรรมดา', '#7C3AED', '']);
     const inner = x => '<span class="qe" aria-hidden="true">' + x[1] + '</span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small>';
     // OTOP = หน้าแยก (otop.html บน GitHub ใช้ token เดียวกันจาก sessionStorage · Apps Script = ?app=otop)
     const otopHref = window.HK_API ? 'otop.html' : (BOOT.web || '') + '?t=' + encodeURIComponent(BOOT.token) + '&app=otop';
-    $('#o-quick').innerHTML = q.map(x => x[0] === 'otop'
-      ? '<a class="qbtn" href="' + esc(otopHref) + '" target="_top" style="--c:' + esc(x[4]) + ';text-decoration:none">' + inner(x) + '</a>'
+    const insHref = window.HK_API ? 'insight.html' : (BOOT.web || '') + '?t=' + encodeURIComponent(BOOT.token) + '&app=insight'; // v45 หน้าแยก (token เดียวกัน)
+    $('#o-quick').innerHTML = q.map(x => x[0] === 'otop' || x[0] === 'insight'
+      ? '<a class="qbtn" href="' + esc(x[0] === 'otop' ? otopHref : insHref) + '" target="_top" style="--c:' + esc(x[4]) + ';text-decoration:none">' + inner(x) + '</a>'
       : '<button type="button" class="qbtn' + x[5] + '" data-q="' + esc(x[0]) + '" style="--c:' + esc(x[4]) + '">' + inner(x) + '</button>').join('');
     $('#o-fd').innerHTML = fdBar();
     const chips = TOPIC_SHORTCUTS.map(k => { const t = topicOf(k); if (t) t.short = TOPIC_SHORT[k] || t.short; return t; }).filter(Boolean);

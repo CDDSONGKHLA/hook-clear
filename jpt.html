@@ -31,6 +31,8 @@ main{max-width:1150px;margin:0 auto;padding:14px}
 .filters select{flex:1;min-width:200px;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff;font-weight:600}
 .filters .lab{font-weight:700;color:var(--navy)}
 .note{color:var(--mute);font-size:.88rem}
+.tr{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.tr.up{background:#fde2e2;color:#b91c1c}.tr.dn{background:#dcfce7;color:#15803d}.tr.eq{background:var(--line,#e5e7eb);color:var(--mute)}
 .hello{background:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 3px #0001;border-left:6px solid var(--navy2)}
 .hello b{color:var(--navy)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
@@ -71,7 +73,7 @@ main{max-width:1150px;margin:0 auto;padding:14px}
 .bars .row.sel{background:#fff6d6}
 .bars .lb{font-size:.95rem}
 .bars .track{height:22px}
-.bars .vv{text-align:right;font-weight:700;font-size:.95rem;white-space:nowrap}
+.bars .vv{text-align:right;font-weight:700;font-size:.95rem;white-space:nowrap}.bars .vv small{display:block;font-weight:400;font-size:.76rem;color:var(--mute)}
 .pyr .prow{display:grid;grid-template-columns:1fr 112px 1fr;align-items:center;gap:6px;margin:3px 0}
 .pyr .m{display:flex;justify-content:flex-end}.pyr .f{display:flex}
 .pyr .bm,.pyr .bf{height:22px;border-radius:6px;display:flex;align-items:center;font-size:.78rem;color:#fff;padding:0 6px;white-space:nowrap;min-width:2px}
@@ -187,7 +189,13 @@ function area(d){ return d ? Object.assign({ name: 'อ.' + d }, J.d[d]) : Objec
 function passPct(t, f){ return t ? (t - f) / t * 100 : 100; }
 function status(p){ return p >= 99 ? 'g' : p >= 95 ? 'a' : 'r'; }
 const ST = { g: { t: 'ผ่านเกือบทั้งหมด', c: '#16a34a' }, a: { t: 'ควรติดตาม', c: '#d97706' }, r: { t: 'ต้องเร่งแก้', c: '#dc2626' } };
-function indRows(A){ return IND.map((i, k) => { const t = A.ind[k][0], f = A.ind[k][1], p = passPct(t, f); return { i, t, f, p, s: status(p) }; }); }
+const PV = J.prev || null;
+function prevInd(d){ return PV ? (d ? PV.d[d] : PV.ind) : null; }
+function indRows(A){ const Q = prevInd(S.d); return IND.map((i, k) => { const t = A.ind[k][0], f = A.ind[k][1], p = passPct(t, f), q = Q && Q[k];
+  const pp = q && q[0] ? q[1] / q[0] * 100 : null; return { i, t, f, p, s: status(p), pp, df: pp == null || !t ? null : (100 - p) - pp }; }); }
+// ป้ายแนวโน้ม: เทียบร้อยละที่ยังไม่ผ่าน ปีนี้ − ปีก่อน (จุดร้อยละ) · ต่างไม่ถึง 0.1 จุด = ใกล้เคียงเดิม
+function trend(df){ if (df == null) return ''; if (Math.abs(df) < 0.1) return '<span class="tr eq">≈ ใกล้เคียงปี ' + PV.year + '</span>';
+  return df > 0 ? '<span class="tr up">▲ แย่ลง ' + p1(df) + ' จุด</span>' : '<span class="tr dn">▼ ดีขึ้น ' + p1(-df) + ' จุด</span>'; }
 function groupPass(rows, gid){ const r = rows.filter(x => x.i.g === gid && x.t); return r.length ? r.reduce((a, x) => a + x.p, 0) / r.length : 100; }
 
 // ---------- ส่วนประกอบ ----------
@@ -230,6 +238,11 @@ function renderOv(){
     '<div class="legend"><span><i style="background:#16a34a"></i>ผ่าน 99% ขึ้นไป</span><span><i style="background:#d97706"></i>ผ่าน 95–99%</span><span><i style="background:#dc2626"></i>ผ่านต่ำกว่า 95%</span></div></div>';
   h += '<div class="sec"><h2>🔎 เรื่องที่ควรช่วยกันแก้ก่อน (' + esc(sel()) + ')</h2>' + (worst.length ? '<div class="inds">' + worst.map(indCard).join('') + '</div>' : '<div class="empty">🎉 ผ่านเกณฑ์ครบทุกตัวชี้วัด</div>') +
     '<button class="btn pri" data-tabgo="ind" style="margin-top:10px">✅ ดูตัวชี้วัดทั้ง 38 ข้อ</button></div>';
+  if (PV) { const worse = rows.filter(r => r.df != null && r.df >= 0.1).sort((a, b) => b.df - a.df), better = rows.filter(r => r.df != null && r.df <= -0.1);
+    h += '<div class="sec"><h2>📈 เทียบกับปี ' + PV.year + ' (' + esc(sel()) + ')</h2><div class="kpis">' + kpi('🟢', better.length, 'ตัวชี้วัดที่ดีขึ้น', 'ตกเกณฑ์ลดลง ≥0.1 จุด') +
+      kpi('🔴', worse.length, 'ตัวชี้วัดที่แย่ลง', 'ตกเกณฑ์เพิ่มขึ้น ≥0.1 จุด') + kpi('⚪', rows.length - better.length - worse.length, 'ใกล้เคียงเดิม') + '</div>' +
+      (worse.length ? '<h3 style="font-size:1rem;margin:12px 0 6px">🔴 เรื่องที่แย่ลงจากปีก่อน</h3><div class="inds">' + worse.slice(0, 5).map(indCard).join('') + '</div>' : '<div class="empty">🎉 ไม่มีตัวชี้วัดที่แย่ลงจากปีก่อน</div>') +
+      '<p class="note">"จุด" = ร้อยละที่ยังไม่ผ่านปี ' + J.year + ' ลบ ปี ' + PV.year + ' (ข้อมูลปี ' + PV.year + ' จากระบบรายงาน จปฐ. รายงานที่ 1)</p></div>'; }
   h += '<div class="two"><div class="sec"><h2>💰 รายได้ vs รายจ่าย (ต่อครัวเรือน/ปี)</h2><div class="cmp"><div class="bg-g"><div class="note">รายได้เฉลี่ย</div><div class="big st-g">' + money(A.incHH) + '</div><div class="note">บาท/ครัวเรือน/ปี</div></div>' +
     '<div class="bg-a"><div class="note">รายจ่ายเฉลี่ย</div><div class="big st-a">' + money(A.expHH) + '</div><div class="note">บาท/ครัวเรือน/ปี</div></div></div><p class="tip">💡 เหลือเก็บเฉลี่ยประมาณ <b>' + money(A.incHH - A.expHH) + '</b> บาท/ครัวเรือน/ปี</p></div>' +
     '<div class="sec"><h2>📱 การเข้าถึงบริการ</h2>' + bars([
@@ -244,7 +257,7 @@ function indCard(r){
   const c = ST[r.s].c;
   return '<button class="ind" data-ind="' + r.i.id + '"><span class="no bg-' + r.s + ' st-' + r.s + '">' + r.i.id + '</span><span class="nm">' + esc(r.i.name) + '</span>' +
     '<span class="meter"><span class="track"><span class="fill" style="display:block;width:' + Math.max(0, r.p) + '%;background:' + c + '"></span></span><span class="val st-' + r.s + '">' + (r.t ? p1(r.p) + '%' : '–') + '</span>' +
-    '<span class="fl">' + (r.f ? 'ยังไม่ผ่าน ' + fmt(r.f) + ' ' + r.i.unit : r.t ? '✔ ผ่านทั้งหมด' : 'ไม่มีกลุ่มเป้าหมาย') + '</span></span></button>';
+    '<span class="fl">' + (r.f ? 'ยังไม่ผ่าน ' + fmt(r.f) + ' ' + r.i.unit : r.t ? '✔ ผ่านทั้งหมด' : 'ไม่มีกลุ่มเป้าหมาย') + ' ' + trend(r.df) + '</span></span></button>';
 }
 
 // ---------- ✅ ตัวชี้วัด ----------
@@ -264,14 +277,14 @@ function renderInd(){
 }
 function openInd(id){
   const k = IND.findIndex(i => i.id === id), i = IND[k];
-  const rows = DISTS.map(d => { const t = J.d[d].ind[k][0], f = J.d[d].ind[k][1]; return { d, t, f, p: passPct(t, f) }; }).sort((a, b) => a.p - b.p);
-  const P = passPct(i.total, i.fail);
+  const rows = DISTS.map(d => { const t = J.d[d].ind[k][0], f = J.d[d].ind[k][1], q = PV && PV.d[d][k]; return { d, t, f, p: passPct(t, f), pp: q && q[0] ? q[1] / q[0] * 100 : null }; }).sort((a, b) => a.p - b.p);
+  const P = passPct(i.total, i.fail), Q = PV && PV.ind[k], QP = Q && Q[0] ? Q[1] / Q[0] * 100 : null;
   $('#dlgb').innerHTML = '<button class="x" data-x aria-label="ปิด">✕</button><h3>ตัวชี้วัดที่ ' + i.id + ' ' + esc(i.name) + '</h3>' +
     '<p class="note">หมวด ' + esc(G[i.g - 1].name) + ' · นับเป็น' + i.unit + '</p>' +
-    '<div class="kpis">' + kpi('🎯', fmt(i.total), 'กลุ่มเป้าหมาย (' + i.unit + ')') + kpi('✔️', p1(P) + '%', 'ผ่านเกณฑ์ทั้งจังหวัด') + kpi('⚠️', fmt(i.fail), 'ยังไม่ผ่าน (' + i.unit + ')') + '</div>' +
+    '<div class="kpis">' + kpi('🎯', fmt(i.total), 'กลุ่มเป้าหมาย (' + i.unit + ')') + kpi('✔️', p1(P) + '%', 'ผ่านเกณฑ์ทั้งจังหวัด') + kpi('⚠️', fmt(i.fail), 'ยังไม่ผ่าน (' + i.unit + ')') + (QP != null ? kpi('📅', p2(QP) + '%', 'ปี ' + PV.year + ' ยังไม่ผ่าน', fmt(Q[1]) + ' ' + i.unit + ' ' + trend((100 - P) - QP)) : '') + '</div>' +
     '<h3 style="font-size:1rem">ร้อยละที่ยังไม่ผ่าน รายอำเภอ (มากไปน้อย)</h3>' +
-    bars(rows.map(r => ({ key: r.d, l: r.d, v: r.t ? 100 - r.p : 0, t: r.t ? p2(100 - r.p) + '% · ' + fmt(r.f) : 'ไม่มีเป้าหมาย', c: ST[status(r.p)].c, sel: r.d === S.d }))) +
-    '<p class="note">แตะชื่ออำเภอเพื่อดูข้อมูลทั้งหมดของอำเภอนั้น</p>';
+    bars(rows.map(r => ({ key: r.d, l: r.d, v: r.t ? 100 - r.p : 0, t: r.t ? p2(100 - r.p) + '% · ' + fmt(r.f) + (r.pp != null ? '<small>ปี ' + PV.year + ': ' + p2(r.pp) + '%</small>' : '') : 'ไม่มีเป้าหมาย', c: ST[status(r.p)].c, sel: r.d === S.d }))) +
+    '<p class="note">แตะชื่ออำเภอเพื่อดูข้อมูลทั้งหมดของอำเภอนั้น' + (PV ? ' · ตัวเล็กใต้ตัวเลข = ร้อยละที่ยังไม่ผ่านปี ' + PV.year : '') + '</p>';
   if (!dlg.open) dlg.showModal(); $('#dlgb').scrollTop = 0;
 }
 
@@ -411,6 +424,7 @@ $('#sub').textContent = 'ข้อมูลความจำเป็นพื�
 $('#foot').innerHTML = 'ที่มา: ' + esc(J.source) + ' · ข้อมูลปี ' + J.year + ' (รับรองแล้ว) · ดึงเมื่อ ' + esc(J.pulled) + '<br>ตัวเลขรวมระดับจังหวัด/อำเภอ ไม่มีข้อมูลรายบุคคลหรือรายครัวเรือน · สีของตัวชี้วัดเป็นเกณฑ์ของแดชบอร์ดนี้ (ผ่าน ≥99% / 95–99% / &lt;95%)<br>สำนักงานพัฒนาชุมชนจังหวัดสงขลา โทร <a href="tel:074311674">074-311674</a>';
 const h0 = decodeURIComponent((location.hash || '').slice(1)).split('-');
 if (DISTS.includes(h0[1])) { S.d = h0[1]; $('#f-d').value = S.d; }
+else if (typeof BOOT !== 'undefined' && DISTS.includes(BOOT.d)) { S.d = BOOT.d; $('#f-d').value = S.d; } // หน้า Apps Script ?d=อำเภอ
 setTab(TABS.includes(h0[0]) ? h0[0] : 'ov', false);
 }
 

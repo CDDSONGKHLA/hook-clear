@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>วิเคราะห์ชี้เป้า จปฐ. + กชช.2ค (เจ้าหน้าที่)</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6476;--line:#e4e7ef;--navy:#0e3a5a;--navy2:#0b6e99;--green:#15803d;--amber:#b45309;--red:#c2410c;--r:16px;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:Sarabun,"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;line-height:1.55}
+button,select,input{font:inherit}
+header{background:linear-gradient(120deg,#0b2f4a,#0b6e99);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0002}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1.2rem;margin:0;flex:1;min-width:200px}
+h1 small{display:block;font-weight:400;font-size:.76rem;opacity:.9}
+.fsbtn{background:#ffffff22;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav button{background:none;border:0;color:#d7efff;padding:10px 14px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap;font-weight:600;min-height:52px}
+nav button.on{background:var(--bg);color:var(--navy)}
+main{max-width:1150px;margin:0 auto;padding:14px}
+.sec{background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:0 1px 3px #0001;margin-bottom:14px}
+.sec h2{font-size:1.1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec h2 .sp{flex:1}
+.note{color:var(--mute);font-size:.88rem}
+.tip{background:#eef7ff;border:1px solid #bfdcf5;color:#0b3a5a;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:8px 0}
+.btn{background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:44px;font-weight:600}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+select.sel{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f7fc;position:sticky;top:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.me td{background:#fff8dc}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:36px;border-radius:10px;font-weight:700;color:#fff}
+.mini{display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.cards{display:grid;gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.card .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card .hd b{font-size:1rem}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700}
+.t1{background:#fee2e2;color:#991b1b}.t2{background:#ffedd5;color:#9a3412}.t3{background:#e0f2fe;color:#075985}.tg{background:#dcfce7;color:#166534}
+.pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.pills span{background:#fff1ec;border:1px solid #fed7c3;color:#9a3412;border-radius:8px;padding:1px 7px;font-size:.82rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border-radius:var(--r);padding:12px;box-shadow:0 1px 3px #0001;border-top:5px solid var(--navy2)}
+.kpi b{display:block;font-size:1.5rem;color:var(--navy)}.kpi span{color:var(--mute);font-size:.88rem}
+.bar{height:10px;background:#eef1f7;border-radius:6px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%}
+.empty{text-align:center;color:var(--mute);padding:24px}
+.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+footer{color:var(--mute);font-size:.82rem;text-align:center;padding:20px 10px 40px}
+@media (max-width:760px){header{position:static;padding:10px 10px 0}h1{font-size:1.05rem;min-width:0;order:-1;flex-basis:100%}#back{margin-right:auto}.kpis{grid-template-columns:1fr 1fr}
+  .hide-m{display:none}table{font-size:.86rem}.mini span{white-space:normal;max-width:none}td .btn{padding:4px 8px;font-size:.8rem}}
+@media print{header nav,.chips,.btn,select{display:none}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="fsbtn" id="back" href="#" target="_top">◀ แดชบอร์ด</a>
+    <h1>🎯 วิเคราะห์ชี้เป้า จปฐ. + กชช.2ค<small id="sub">เฉพาะเจ้าหน้าที่ · กำลังโหลด…</small></h1>
+    <a class="fsbtn" id="mylink" href="#" target="_top">🏠 อำเภอของฉัน</a>
+  </div>
+  <nav id="tabs">
+    <button data-tab="pr" class="on">🎯 ชี้เป้าอำเภอ</button>
+    <button data-tab="vl">🏘️ ยกระดับหมู่บ้าน</button>
+    <button data-tab="an">🔎 ตรวจข้อมูล</button>
+    <button data-tab="gp">📁 ปัญหา–โครงการ</button>
+  </nav>
+</header>
+<main>
+  <section id="v-pr"><div class="empty">กำลังโหลด…</div></section>
+  <section id="v-vl" hidden></section>
+  <section id="v-an" hidden></section>
+  <section id="v-gp" hidden></section>
+</main>
+<footer id="foot"></footer>
+<script>
+window.HK_API = 'https://script.google.com/macros/s/AKfycbzSwHMndhctRNFIr2gIrahEvCgMmBDvjIj7WvEqvFOWBtFrwcc-BQ1SUk79wgc0MRGC/exec';
+const BOOT = (function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var t = h.get('t') || '';
+  try { if (t) sessionStorage.setItem('hk-t', t); else t = sessionStorage.getItem('hk-t') || ''; } catch (e) { /* โหมดส่วนตัว */ }
+  if (h.get('t')) history.replaceState(null, '', location.pathname + location.search);
+  return { token: /^[a-f0-9]{32}$/.test(t) ? t : '', web: '' };
+})();
+</script>
+<script>
+function insMain(A){
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 1 });
+const p1 = v => (Math.round(v * 10) / 10).toLocaleString('th-TH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const S = { tab: 'pr', vd: A.scope || '', vmode: 'mid', ad: A.scope || '' };
+const V = A.villages, IND = V.ind, RULE = V.rule;
+const scoreColor = s => s >= 67 ? '#c2410c' : s >= 34 ? '#d97706' : '#16a34a';
+const short = s => String(s).replace(/\s*\(.*$/, '');
+const dashJ = d => A.links.jpt + (/\.html$/.test(A.links.jpt) ? '#ov-' : '&d=') + encodeURIComponent(d);
+const dashK = d => A.links.kcc + (/\.html$/.test(A.links.kcc) ? '#ov-' : '&d=') + encodeURIComponent(d);
+const myD = d => A.links.mydist.replace(/[#&].*$/, '') + (/\.html$/.test(A.links.mydist.replace(/[#&].*$/, '')) ? '#d=' : '&d=') + encodeURIComponent(d);
+
+// ---------- 1) ชี้เป้าอำเภอ ----------
+function renderPr(){
+  const P = A.priority, rows = P.rows;
+  $('#v-pr').innerHTML = '<div class="sec"><h2>🎯 คะแนนชี้เป้า 16 อำเภอ<span class="sp"></span><span class="note">สูง = ควรลงไปช่วยก่อน</span></h2>' +
+    '<p class="tip">คะแนน 0–100 เทียบกันเอง 16 อำเภอ = ร้อยละตกเกณฑ์ จปฐ. เฉลี่ย (' + P.w.a + '%) + ร้อยละหมู่บ้านปานกลาง กชช.2ค (' + P.w.b + '%) + ร้อยละหมู่บ้านได้ 1 คะแนนเฉลี่ย 44 ข้อ (' + P.w.c + '%) — ' +
+      'ใช้จัดลำดับการลงพื้นที่ภายใน ไม่ใช้เผยแพร่เป็นอันดับอำเภอ</p>' +
+    '<div style="overflow-x:auto"><table><thead><tr><th class="n">#</th><th>อำเภอ</th><th class="n">คะแนน</th><th class="n hide-m">ตกเกณฑ์ จปฐ.เฉลี่ย</th><th class="n hide-m">หมู่บ้านปานกลาง</th><th class="n hide-m">ได้ 1 คะแนนเฉลี่ย</th><th>เรื่องที่ควรเน้น</th></tr></thead><tbody>' +
+    rows.map(r => '<tr' + (r.d === A.scope ? ' class="me"' : '') + '><td class="n">' + r.rank + '</td><td><b>' + esc(r.d) + '</b><br><span class="note">' + fmt(r.hh) + ' ครัวเรือน · ' + r.vil + ' หมู่บ้าน</span><br><a href="' + esc(myD(r.d)) + '" target="_blank" rel="noopener" class="note">🖨️ รายงาน 1 หน้า</a></td>' +
+      '<td class="n"><span class="score" style="background:' + scoreColor(r.score) + '">' + r.score + '</span></td>' +
+      '<td class="n hide-m">' + p1(r.a) + '%</td><td class="n hide-m">' + p1(r.b) + '% <span class="note">(' + r.lv[1] + ')</span></td><td class="n hide-m">' + p1(r.c) + '%</td>' +
+      '<td><div class="mini">' + r.jw.map(x => '<span title="' + esc(x.name) + '">🏠 ' + esc(short(x.name).slice(0, 46)) + ' <b>' + p1(x.fp) + '%</b></span>').join('') +
+        r.kw.map(x => '<span title="' + esc(x.name) + '">🏘️ ' + esc(x.name.slice(0, 46)) + ' <b>' + x.v + ' หมู่บ้าน</b></span>').join('') + '</div></td></tr>').join('') +
+    '</tbody></table></div></div>';
+}
+
+// ---------- 2) ยกระดับหมู่บ้าน ----------
+const ones = sc => (sc.match(/1/g) || []).length;
+function renderVl(){
+  const dists = [...new Set(V.rows.map(r => r[0]))];
+  let rows = V.rows.filter(r => !S.vd || r[0] === S.vd);
+  const mid = rows.filter(r => r[5] === 2), watch = rows.filter(r => r[5] === 3 && ones(r[6]) >= RULE.goodMax), low = rows.filter(r => r[5] === 1);
+  const list = S.vmode === 'mid' ? mid.slice().sort((a, b) => ones(a[6]) - ones(b[6])) : S.vmode === 'watch' ? watch.slice().sort((a, b) => ones(b[6]) - ones(a[6])) : low;
+  // ปัญหาที่พบบ่อยในกลุ่มที่เลือก
+  const cnt = IND.map(() => 0); list.forEach(r => { for (let i = 0; i < 44; i++) if (r[6][i] === '1') cnt[i]++; });
+  const common = cnt.map((c, i) => [c, i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 6);
+  $('#v-vl').innerHTML = '<div class="kpis"><div class="kpi"><b>' + rows.length + '</b><span>หมู่บ้านทั้งหมด' + (S.vd ? ' อ.' + esc(S.vd) : '') + '</span></div><div class="kpi"><b>' + mid.length + '</b><span>หมู่บ้านปานกลาง</span></div>' +
+      '<div class="kpi"><b>' + watch.length + '</b><span>ก้าวหน้าแต่ใกล้เส้น (เฝ้าระวัง)</span></div><div class="kpi"><b>' + low.length + '</b><span>ล้าหลัง</span></div></div>' +
+    '<div class="sec"><h2>🏘️ หมู่บ้านที่ควรยกระดับ<span class="sp"></span>' +
+      (A.scope ? '<span class="note">อำเภอ' + esc(A.scope) + '</span>' : '<select class="sel" id="vd"><option value="">ทั้งจังหวัด</option>' + dists.map(d => '<option' + (d === S.vd ? ' selected' : '') + '>' + esc(d) + '</option>').join('') + '</select>') + '</h2>' +
+    '<p class="tip">จากข้อมูล กชช.2ค ปี ' + A.kccYear + ': หมู่บ้านก้าวหน้าทุกแห่งมีตัวชี้วัดได้ 1 คะแนน (ปัญหามาก) ไม่เกิน ' + RULE.goodMax + ' ข้อ และหมู่บ้านปานกลางมีตั้งแต่ ' + RULE.midMin + ' ข้อขึ้นไป → ' +
+      '"ต้องแก้อีก" = จำนวนข้อที่ต้องแก้ให้เหลือไม่เกิน ' + RULE.goodMax + ' ข้อ (ประมาณการจากข้อมูล ไม่ใช่เกณฑ์ทางการ) · ชื่อหมู่บ้านใช้ภายในเท่านั้น</p>' +
+    '<div class="chips"><button data-vm="mid"' + (S.vmode === 'mid' ? ' class="on"' : '') + '>🌱 ปานกลาง (' + mid.length + ')</button><button data-vm="watch"' + (S.vmode === 'watch' ? ' class="on"' : '') + '>👀 เฝ้าระวัง (' + watch.length + ')</button>' +
+      (low.length ? '<button data-vm="low"' + (S.vmode === 'low' ? ' class="on"' : '') + '>🚨 ล้าหลัง (' + low.length + ')</button>' : '') + '</div>' +
+    (common.length ? '<p><b>ปัญหาที่พบบ่อยในกลุ่มนี้:</b> ' + common.map(x => esc(IND[x[1]][2]) + ' <b>' + x[0] + '</b>').join(' · ') + '</p>' : '') +
+    (list.length ? '<div class="cards">' + list.slice(0, 300).map(r => { const o = ones(r[6]), need = Math.max(0, o - RULE.goodMax);
+      const probs = []; for (let i = 0; i < 44; i++) if (r[6][i] === '1') probs.push(IND[i]);
+      return '<div class="card"><div class="hd"><b>' + esc(r[3]) + ' หมู่ ' + r[2] + '</b><span class="note">ต.' + esc(r[1]) + ' อ.' + esc(r[0]) + ' · ' + fmt(r[4]) + ' ครัวเรือน</span>' +
+        '<span class="tag ' + (r[5] === 3 ? 'tg' : r[5] === 2 ? 't2' : 't1') + '">' + (r[5] === 3 ? 'ก้าวหน้า' : r[5] === 2 ? 'ปานกลาง' : 'ล้าหลัง') + '</span>' +
+        '<span class="tag t1">ปัญหามาก ' + o + ' ข้อ</span>' + (need ? '<span class="tag t3">ต้องแก้อีก ' + need + ' ข้อ</span>' : '<span class="tag tg">ถ้าเพิ่ม 1 ข้อจะเสี่ยงหลุด</span>') + '</div>' +
+        '<div class="pills">' + probs.map(p => '<span>' + p[0] + '. ' + esc(p[2]) + '</span>').join('') + '</div></div>'; }).join('') + '</div>' +
+      (list.length > 300 ? '<p class="note">แสดง 300 จาก ' + list.length + ' หมู่บ้าน — เลือกอำเภอเพื่อดูทั้งหมด</p>' : '') : '<div class="empty">ไม่มีหมู่บ้านในกลุ่มนี้</div>') + '</div>';
+}
+
+// ---------- 3) ตรวจข้อมูล ----------
+function renderAn(){
+  const all = A.anomalies, list = all.filter(x => !S.ad || x.d === S.ad);
+  const by = {}; all.forEach(x => { by[x.d] = (by[x.d] || 0) + 1; });
+  $('#v-an').innerHTML = '<div class="sec"><h2>🔎 ข้อมูลที่ควรตรวจสอบ<span class="sp"></span><select class="sel" id="ad"><option value="">ทุกอำเภอ (' + all.length + ')</option>' +
+      A.dists.filter(d => by[d]).map(d => '<option value="' + esc(d) + '"' + (d === S.ad ? ' selected' : '') + '>' + esc(d) + ' (' + by[d] + ')</option>').join('') + '</select></h2>' +
+    '<p class="tip">ระบบหาตัวเลขที่ต่างจากอำเภออื่นมากผิดปกติ หรือจำนวนที่ประเมินไม่ครบ — <b>ไม่ได้แปลว่าข้อมูลผิด</b> อาจเป็นปัญหาจริงของพื้นที่ ให้ พช.อำเภอตรวจกับข้อมูลต้นทางก่อนรับรอง (เกี่ยวกับเกรด จปฐ. ใน CDD Focus)</p>' +
+    (list.length ? '<div class="cards">' + list.map(x => '<div class="card"><div class="hd"><span class="tag ' + (x.sev >= 3 ? 't1' : x.sev === 2 ? 't2' : 't3') + '">' + (x.sev >= 3 ? 'ควรตรวจด่วน' : x.sev === 2 ? 'ควรตรวจ' : 'ตรวจเมื่อสะดวก') + '</span>' +
+      '<b>อ.' + esc(x.d) + '</b><span>' + esc(x.title) + '</span></div><div>' + esc(x.why) + '</div><div class="note">👉 ' + esc(x.ask) + '</div>' +
+      '<div style="margin-top:6px"><a class="btn" href="' + esc(x.kind === 'kcc' ? dashK(x.d) : dashJ(x.d)) + '" target="_blank" rel="noopener">📊 ดูในแดชบอร์ด</a></div></div>').join('') + '</div>'
+      : '<div class="empty">✅ ไม่พบข้อมูลที่ต่างจากอำเภออื่นผิดปกติ</div>') + '</div>';
+}
+
+// ---------- 4) ปัญหา–โครงการ ----------
+function renderGp(){
+  const G = A.gaps;
+  const none = G.items.filter(x => !x.projects.length).length;
+  $('#v-gp').innerHTML = '<div class="sec"><h2>📁 ปัญหาใหญ่ของจังหวัด กับโครงการที่มี</h2>' +
+    (!G.ready ? '<p class="tip">⚠️ ยังอ่านแท็บ "โครงการและงบประมาณ" ในคลังข้อมูลไม่ได้ — ติดตั้งคลังข้อมูล/นำเข้าโครงการก่อน (เมนู 📊 1 และ 6)</p>' :
+      '<p class="tip">เทียบปัญหาที่พบมาก (จปฐ. ตกเกณฑ์ ≥0.5% · กชช.2ค หมู่บ้านได้ 1 คะแนน ≥15%) กับโครงการ ' + G.nProjects + ' รายการในคลังข้อมูล' + (A.scope ? ' (อำเภอ' + esc(A.scope) + ' + ระดับจังหวัด)' : '') +
+        ' โดยค้นคำสำคัญในชื่อ/เป้าหมาย/ผลการดำเนินงาน/ประเด็น — <b>' + none + ' เรื่องยังไม่พบโครงการรองรับ</b> ใช้ประกอบการเขียนโครงการปีถัดไป</p>') +
+    '<div class="cards">' + G.items.map(x => '<div class="card"><div class="hd"><span class="tag ' + (x.projects.length ? 'tg' : 't1') + '">' + (x.projects.length ? '✓ มีโครงการ ' + x.projects.length : '✗ ยังไม่มีโครงการ') + '</span>' +
+      '<b>' + (x.kind === 'kcc' ? '🏘️ กชช.2ค' : '🏠 จปฐ.') + ' ข้อ ' + x.id + ' ' + esc(short(x.name)) + '</b><span class="note">' + esc(x.size) + '</span></div>' +
+      (x.projects.length ? '<ul style="margin:6px 0 0;padding-left:20px">' + x.projects.map(p => '<li>' + esc(p.name) + ' <span class="note">' + esc([p.district, p.status, p.budget ? fmt(p.budget) + ' บาท' : ''].filter(Boolean).join(' · ')) + '</span></li>').join('') + '</ul>' : '') +
+      '<div class="note">คำค้น: ' + esc(x.kw.join(', ')) + '</div></div>').join('') + '</div></div>';
+}
+
+// ---------- ควบคุม ----------
+const TABS = ['pr', 'vl', 'an', 'gp'], R = { pr: renderPr, vl: renderVl, an: renderAn, gp: renderGp };
+function setTab(t){ S.tab = t; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); TABS.forEach(x => { $('#v-' + x).hidden = x !== t; }); R[t](); window.scrollTo({ top: 0 }); }
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) setTab(b.dataset.tab); });
+document.addEventListener('click', e => { const vm = e.target.closest('[data-vm]'); if (vm) { S.vmode = vm.dataset.vm; renderVl(); } });
+document.addEventListener('change', e => { if (e.target.id === 'vd') { S.vd = e.target.value; renderVl(); } if (e.target.id === 'ad') { S.ad = e.target.value; renderAn(); } });
+$('#sub').textContent = 'เฉพาะเจ้าหน้าที่ · จปฐ. ปี ' + A.jptYear + ' · กชช.2ค ปี ' + A.kccYear + (A.scope ? ' · อำเภอ' + A.scope : ' · ทั้งจังหวัด');
+$('#mylink').href = A.links.mydist;
+$('#foot').innerHTML = 'ข้อมูลจากรายงาน จปฐ./กชช.2ค (smartbmn.cdd.go.th) · คะแนนและการตรวจข้อมูลเป็นเครื่องมือช่วยวิเคราะห์ของสำนักงาน ไม่ใช่เกณฑ์ทางการ · รายชื่อหมู่บ้านใช้ภายในหน่วยงานเท่านั้น';
+setTab('pr');
+}
+
+(function(){
+  const back = document.getElementById('back');
+  back.href = window.HK_API ? 'staff.html' : BOOT.web + '?t=' + encodeURIComponent(BOOT.token) + '&app=data';
+  const fail = m => { document.getElementById('sub').textContent = '⚠️ ' + m; document.getElementById('v-pr').innerHTML = '<div class="empty">' + m.replace(/[<>&]/g, '') + '</div>'; };
+  if (!BOOT.token) return fail('ลิงก์หมดอายุ กรุณาพิมพ์ "แดชบอร์ด" ใน LINE เพื่อรับลิงก์ใหม่');
+  const call = window.HK_API
+    ? fetch(window.HK_API + '?api=staff', { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: BOOT.token, action: 'd_insight', args: {} }) }).then(r => r.json())
+    : new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error(e && e.message || e))).api(BOOT.token, 'd_insight', {}));
+  call.then(r => { if (!r || !r.ok) throw new Error(r && r.error || 'ไม่ทราบสาเหตุ'); insMain(r.data); }).catch(e => fail('โหลดข้อมูลไม่สำเร็จ: ' + e.message));
+})();
+</script>
+</body>
+</html>

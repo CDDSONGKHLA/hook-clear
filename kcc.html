@@ -384,6 +384,7 @@ $('#sub').textContent = 'ข้อมูลพื้นฐานระดับ�
 $('#foot').innerHTML = 'ที่มา: ' + esc(K.source) + ' · ข้อมูลปี ' + K.year + ' · ดึงเมื่อ ' + esc(K.pulled) + '<br>กชช.2ค สำรวจเฉพาะหมู่บ้านนอกเขตเทศบาล · ตัวเลขรวมระดับจังหวัด/อำเภอ ไม่มีข้อมูลรายบุคคล · คะแนน 1 = ปัญหามาก 2 = ปานกลาง 3 = ไม่มีปัญหา (หมู่บ้านที่ไม่มีกิจกรรมของตัวชี้วัดนั้นนับเป็น 3 ตามรายงานของกรม) · สีของหมวด/ตัวชี้วัดเป็นเกณฑ์ของแดชบอร์ดนี้<br>สำนักงานพัฒนาชุมชนจังหวัดสงขลา โทร <a href="tel:074311674">074-311674</a>';
 const h0 = decodeURIComponent((location.hash || '').slice(1)).split('-');
 if (DISTS.includes(h0[1])) { S.d = h0[1]; $('#f-d').value = S.d; }
+else if (typeof BOOT !== 'undefined' && DISTS.includes(BOOT.d)) { S.d = BOOT.d; $('#f-d').value = S.d; } // หน้า Apps Script ?d=อำเภอ
 setTab(TABS.includes(h0[0]) ? h0[0] : 'ov', false);
 }
 
