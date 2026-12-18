@@ -1655,6 +1655,22 @@ var HK = (function () {
         + '<div class="hk-prog cf-prog"><i style="width:' + Math.min(100, j.pct) + '%"></i><em style="left:' + Math.min(100, g.need) + '%" title="เป้า ' + g.need + '%"></em></div>'
         + '<div class="sub">เกณฑ์ ' + j.goals.map(x => esc(TH_MONTHS[Number(x.month.slice(5)) - 1]) + ' A≥' + x.need + '%').join(' · ') + (j.asOf ? ' · ข้อมูล ณ ' + esc(j.asOf) : '') + '</div></div>';
     }
+    // v46 คะแนนรายอำเภอจากแบบติดตามของจังหวัด (CddScore.gs)
+    const sc = c.score;
+    if (sc && sc.ok) {
+      const gc = g => g ? '<span class="cf-g cf-g-' + esc(g) + '">' + esc(g) + '</span>' : '<span class="muted">–</span>';
+      html += '<h4 class="cf-sub">📊 ผลประเมินเดือน ' + esc(sc.month) + ' (แบบติดตามคะแนนของจังหวัด)</h4>'
+        + '<div class="sub">เกรด A ' + sc.tot.A + ' · B ' + sc.tot.B + ' · C ' + sc.tot.C + ' · D ' + sc.tot.D + ' · ยังไม่ส่ง ' + sc.tot.todo
+        + (sc.url ? ' · <a href="' + esc(sc.url) + '" target="_blank" rel="noopener">📊 เปิดแดชบอร์ดคะแนน 16 อำเภอ</a>' : '') + '</div>'
+        + '<div class="tablewrap"><table class="cf-grid"><thead><tr><th>อำเภอ</th>' + sc.topics.map(t => '<th>' + esc(t.emoji + ' ' + t.label) + '</th>').join('')
+        + '<th>คะแนนสะสม' + (sc.period ? '<small>' + esc(sc.period) + '</small>' : '') + '</th><th>อันดับ</th></tr></thead><tbody>'
+        + sc.rows.map(r => '<tr><th>' + esc(r.district) + '</th>' + r.grades.map(g => '<td>' + gc(g) + '</td>').join('')
+          + '<td>' + (r.total === null ? '–' : num(r.total, 1) + '%') + '</td><td>' + (r.rank || '–') + '</td></tr>').join('')
+        + '</tbody></table></div>';
+    } else if (sc && sc.url) {
+      html += '<div class="sub">📊 <a href="' + esc(sc.url) + '" target="_blank" rel="noopener">เปิดแดชบอร์ดคะแนน CDD Focus 16 อำเภอ</a>'
+        + (sc.error ? ' (ดึงคะแนนมาแสดงที่นี่ไม่ได้: ' + esc(sc.error) + ')' : '') + '</div>';
+    }
     // รอบนี้: เลยกำหนด + รอบถัดไป
     if (c.round.length) {
       html += '<h4 class="cf-sub">📌 ต้องส่งรอบนี้</h4><div class="cf-round">' + c.round.map(x => {
